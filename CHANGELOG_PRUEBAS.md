@@ -9,7 +9,7 @@ Este archivo existe únicamente para ejecutar las pruebas de control de versione
 - **Líder (`gvillamonte`):** Archivo inicial creado en `master`.
 - **Romi (`dev-romi`):** *(Pendiente de editar en CP-GIT-04 con prefijo `feat:`)*
 - **Efraín (`dev-efrain`):** *(Pendiente de editar en CP-GIT-04 con prefijo `fix:`)*
-- **Joel (`dev-joel`):** *(Pendiente de editar en CP-GIT-04 con prefijo `docs:`)*
+- **Joel (`dev-joel`):** Registro de prueba CP-GIT-04 por Joel D. La Cruz (30/11/2026) — Validación y proxy de login en `web/`.
 
 ---
 
