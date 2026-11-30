@@ -1,0 +1,26 @@
+# Maqueta estática de referencia
+/html/
+
+# Multimedia pesada (alojar en AWS S3)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Registros de error y logs
+php_error_log
+*.log
+
+# Archivo suelto fuera de la estructura MVC
+/web/buscar_ingeniero.html
+
+# Configuración sensible y entorno
+.env
+.env.*
+config/secrets.php
+
+# Archivos temporales del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
