@@ -17,7 +17,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     $respond(405, 'Este endpoint solo acepta solicitudes POST.');
 }
 
-$email = trim((string) ($_POST['email_user'] ?? ''));
+$email = strtolower(trim((string) ($_POST['email_user'] ?? '')));
 $password = (string) ($_POST['password_user'] ?? '');
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
