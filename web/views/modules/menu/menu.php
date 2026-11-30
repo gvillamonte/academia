@@ -38,7 +38,7 @@
                             </ul>
 
                             <a
-                                href="index.html"
+                                href="/"
                                 class="navbar-brand"
                             >
                                 <img
@@ -551,17 +551,17 @@
                             <div class="sign-in-box btn-group">
 
                                 <a
-                                    href="login.html"
+                                    href="/login"
                                     class="btn btn-sign-in"
                                 >
-                                    Log in
+                                    Iniciar sesión
                                 </a>
 
                                 <a
-                                    href="register.html"
+                                    href="/register"
                                     class="btn btn-sign-up"
                                 >
-                                    Sign up
+                                    Registrarse
                                 </a>
 
                             </div>

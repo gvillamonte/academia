@@ -12,11 +12,14 @@ foreach ($routesArray as $key => $value) {
     $routesArray[$key] = preg_replace('/\.php$/', '', explode("?", $value)[0]);
 }
 
+$currentRoute = $routesArray[0] ?? '';
+$pageTitle = TemplateController::pageTitle($currentRoute);
+
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
-        <title>Plataforma de Educación Online</title>
+        <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
         <meta
             http-equiv="Content-Type"
             content="text/html; charset=UTF-8"
