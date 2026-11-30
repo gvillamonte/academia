@@ -12,28 +12,29 @@
                                     <div class="title">Login</div>
                                     <div class="subtitle">Provide your valid login credentials.</div>
                                 </div>
-                                <form action="" method="post">
+                                <form action="/controllers/login.controller.php" method="post" class="web-login-form" novalidate>
+                                    <div class="alert alert-danger d-none" data-login-message role="alert" aria-live="polite"></div>
                                     <div class="content-box">
                                         <div class="basic-group">
                                             <div class="mb-3">
                                                 <label class="form-label" for="login-email"><span class="input-field-icon"><i class="fas fa-envelope"></i></span> Email:</label>
-                                                <input type="email" class="form-control" name="email" id="login-email" placeholder="Email" value="" required="">
+                                                <input type="email" class="form-control" name="email_user" id="login-email" placeholder="Email" value="" autocomplete="email" required>
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label" for="login-password"><span class="input-field-icon"><i class="fas fa-lock"></i></span> Password:</label>
-                                                <input type="password" class="form-control" name="password" placeholder="Password" value="" required="">
+                                                <input type="password" class="form-control" name="password_user" id="login-password" placeholder="Password" value="" autocomplete="current-password" required>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="content-update-box">
-                                        <button type="submit" class="btn">Login</button>
+                                        <button type="submit" class="btn" data-login-submit>Login</button>
                                     </div>
                                     <div class="forgot-pass text-center">
                                         <span>Or</span>
-                                        <a href="javascript::" onclick="toggoleForm('forgot_password')">Forgot password</a>
+                                        <a href="/login#forgot-password" onclick="return toggoleForm('forgot_password')">Forgot password</a>
                                     </div>
                                     <div class="account-have text-center">
-                                        Do not have an account? <a href="javascript::" onclick="toggoleForm('registration')">Sign up</a>
+                                        Do not have an account? <a href="/register" onclick="return toggoleForm('registration')">Sign up</a>
                                     </div>
                                 </form>
                             </div>
@@ -58,7 +59,7 @@
                                         <button type="submit" class="btn">Reset password</button>
                                     </div>
                                     <div class="forgot-pass text-center">
-                                        Want to go back? <a href="javascript::" onclick="toggoleForm('login')">Login</a>
+                                        Want to go back? <a href="/login" onclick="return toggoleForm('login')">Login</a>
                                     </div>
                                 </form>
                             </div>
