@@ -1,6 +1,4 @@
 <?php
 
-include "modules/breadcrump/breadcrump.php";
-include "modules/content/content.php";
-
-?>
+include __DIR__ . '/modules/breadcrumb/breadcrumb.php';
+include __DIR__ . '/modules/content/content.php';

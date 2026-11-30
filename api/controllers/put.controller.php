@@ -10,6 +10,12 @@ class PutController{
 
 	static public function putData($table, $data, $id, $nameId){
 
+		foreach ($data as $key => $value) {
+			if (strpos((string) $key, 'password_') === 0 && is_string($value) && $value !== '' && strpos($value, '$2a$') !== 0) {
+				$data[$key] = crypt($value, '$2a$07$azybxcags23425sdg23sdfhsd$');
+			}
+		}
+
 		$response = PutModel::putData($table, $data, $id, $nameId);
 		
 		$return = new PutController();

@@ -1,7 +1,16 @@
 Options All -Indexes
 Options -MultiViews
 
+<FilesMatch "(php_error_log|\.env|\.sql|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
 RewriteEngine On
 
+# Preservar cabecera Authorization en Apache / PHP-FPM (Ubuntu Server)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
 RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]

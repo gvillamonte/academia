@@ -1,113 +1,102 @@
 <?php
 
-require_once "models/connection.php";
-require_once "controllers/get.controller.php";
+require_once __DIR__ . '/../models/connection.php';
+require_once __DIR__ . '/../controllers/get.controller.php';
 
-$routesArray = explode("/", $_SERVER['REQUEST_URI']);
-$routesArray = array_filter($routesArray);
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$routesArray = array_values(array_filter(explode('/', (string) $requestPath)));
 
 /*=============================================
-Cuando no se hace ninguna petición a la API
+Cuando se consulta la raíz de la API (estado)
 =============================================*/
 
-if(count($routesArray) == 0){
+if (count($routesArray) === 0) {
+    $dbStatus = 'conectada';
+    try {
+        Connection::connect()->query('SELECT 1');
+    } catch (Throwable $e) {
+        $dbStatus = 'error';
+    }
 
-	$json = array(
+    $json = array(
+        'status' => 200,
+        'service' => 'API RESTful Academia CIP',
+        'version' => '1.0',
+        'database' => Connection::infoDatabase()['database'],
+        'db_status' => $dbStatus,
+        'endpoints' => array(
+            '/categories',
+            '/subcategories',
+            '/instructors',
+            '/courses',
+            '/sections',
+            '/lessons',
+            '/attachments',
+            '/users',
+            '/colegiados',
+            '/enrollments',
+            '/coupons',
+            '/reviews',
+            '/certificates',
+            '/orders',
+            '/sales',
+            '/questions',
+            '/relations',
+        ),
+    );
 
-		'status' => 404,
-		'results' => 'Not Found'
-
-	);
-
-	echo json_encode($json, http_response_code($json["status"]));
-
-	return;
-
+    echo json_encode($json, http_response_code(200));
+    return;
 }
 
 /*=============================================
-Cuando si se hace una petición a la API
+Cuando sí se hace una petición a un recurso
 =============================================*/
 
+if (count($routesArray) === 1 && isset($_SERVER['REQUEST_METHOD'])) {
+    $table = $routesArray[0];
 
-if(count($routesArray) == 1 && isset($_SERVER['REQUEST_METHOD'])){
+    /*=============================================
+    Validar llave secreta (API Key)
+    =============================================*/
 
-	$table = explode("?", $routesArray[1])[0];
+    $authHeader = Connection::getAuthorizationHeader();
 
-	/*=============================================
-	Validar llave secreta
-	=============================================*/
+    if ($authHeader === null || $authHeader !== Connection::apikey()) {
+        if (!in_array($table, Connection::publicAccess(), true)) {
+            $json = array(
+                'status' => 400,
+                'results' => 'No está autorizado para realizar esta solicitud',
+            );
 
-	if(!isset(getallheaders()["Authorization"]) || getallheaders()["Authorization"] != Connection::apikey()){
-		
-		
+            echo json_encode($json, http_response_code(400));
+            return;
+        } else {
+            $response = new GetController();
+            $response->getData($table, '*', null, null, null, null);
+            return;
+        }
+    }
 
-		if(in_array($table, Connection::publicAccess()) == 0){
-	
-			$json = array(
-		
-				'status' => 400,
-				"results" => "You are not authorized to make this request"
-			);
+    /*=============================================
+    Despacho por método HTTP
+    =============================================*/
 
-			echo json_encode($json, http_response_code($json["status"]));
-
-			return;
-
-		}else{
-
-			/*=============================================
-			Acceso público
-			=============================================*/
-			$response = new GetController();
-			$response -> getData($table, "*",null,null,null,null);
-
-			return;
-		}
-	
-	}
-
-	/*=============================================
-	Peticiones GET
-	=============================================*/
-
-	if($_SERVER['REQUEST_METHOD'] == "GET"){
-
-		include "services/get.php";
-
-	}
-
-	/*=============================================
-	Peticiones POST
-	=============================================*/
-
-	if($_SERVER['REQUEST_METHOD'] == "POST"){
-		
-
-		include "services/post.php";
-
-	}
-
-	/*=============================================
-	Peticiones PUT
-	=============================================*/
-
-	if($_SERVER['REQUEST_METHOD'] == "PUT"){
-
-		include "services/put.php";
-
-	}
-
-	/*=============================================
-	Peticiones DELETE
-	=============================================*/
-
-	if($_SERVER['REQUEST_METHOD'] == "DELETE"){
-
-		include "services/delete.php";
-
-	}
-
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        include __DIR__ . '/services/get.php';
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        include __DIR__ . '/services/post.php';
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'PUT') {
+        include __DIR__ . '/services/put.php';
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+        include __DIR__ . '/services/delete.php';
+    }
+    return;
 }
 
+$json = array(
+    'status' => 404,
+    'results' => 'Recurso no encontrado',
+);
 
+echo json_encode($json, http_response_code(404));

@@ -585,16 +585,6 @@ class GetModel{
 
 			$stmt = Connection::connect()->prepare($sql);
 
-			foreach ($linkToArray as $key => $value) {
-
-				if($key > 0){
-				
-					$stmt -> bindParam(":".$value, $searchArray[$key], PDO::PARAM_STR);
-
-				}
-
-			}
-
 			try{
 
 				$stmt -> execute();

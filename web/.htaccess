@@ -1,9 +1,12 @@
-ErrorDocument 404 "¡Hola! Estás en el .htaccess de web.academy.com"
-
 Options All -Indexes
 Options -MultiViews
+
+<FilesMatch "(php_error_log|\.env|\.sql)$">
+    Require all denied
+</FilesMatch>
 
 RewriteEngine On
 
 RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]

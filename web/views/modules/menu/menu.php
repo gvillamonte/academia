@@ -1,577 +1,210 @@
 <!-- =====================================
-        Menú
-        ====================================== -->
+Menú Principal — Academia CIP
+====================================== -->
 
-        <section class="menu-area">
+<section class="menu-area">
+    <div class="container-xl">
+        <div class="row">
+            <div class="col">
+                <nav class="navbar navbar-expand-lg navbar-dark">
 
-            <div class="container-xl">
-
-                <div class="row">
-
-                    <div class="col">
-
-                        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-
-                            <!-- =====================================
-                            Menú Mobile
-                            ====================================== -->
-
-                            <ul class="mobile-header-buttons">
-                                <li>
-                                    <a
-                                        class="mobile-nav-trigger"
-                                        href="#"
-                                    >
-                                        Menu
-                                        <span></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
-                                        class="mobile-search-trigger"
-                                        href="#"
-                                    >
-                                        Search
-                                        <span></span>
-                                    </a>
-                                </li>
-                            </ul>
-
-                            <a
-                                href="/"
-                                class="navbar-brand"
-                            >
-                                <img
-                                    src="/views/assets/img/logo-dark.png"
-                                    alt
-                                    height="35"
-                                >
+                    <!-- Menú Mobile -->
+                    <ul class="mobile-header-buttons">
+                        <li>
+                            <a class="mobile-nav-trigger" href="#">
+                                Menú <span></span>
                             </a>
+                        </li>
+                        <li>
+                            <a class="mobile-search-trigger" href="#">
+                                Buscar <span></span>
+                            </a>
+                        </li>
+                    </ul>
 
-                            <div class="main-nav-wrap">
+                    <!-- Marca Institucional -->
+                    <a href="/" class="navbar-brand">
+                        <span class="brand-badge"><i class="fas fa-graduation-cap"></i></span>
+                        <span class="brand-text">
+                            <span>ACADEMIA CIP</span>
+                            <small>Educación Continua</small>
+                        </span>
+                    </a>
 
-                                <div class="mobile-overlay"></div>
+                    <!-- Categorías Dinámicas desde API -->
+                    <div class="main-nav-wrap">
+                        <div class="mobile-overlay"></div>
+                        <ul class="mobile-main-nav">
+                            <div class="mobile-menu-helper-top"></div>
 
-                                <ul class="mobile-main-nav">
+                            <li class="has-children">
+                                <a href="/courses">
+                                    <i class="fas fa-th d-inline"></i>
+                                    <span>Categorías</span>
+                                    <span class="has-sub-category">
+                                        <i class="fas fa-angle-right"></i>
+                                    </span>
+                                </a>
 
-                                    <div class="mobile-menu-helper-top"></div>
-
-                                    <li class="has-children">
-
-                                        <!-- =====================================
-                                        Courses
-                                        ====================================== -->
-
+                                <ul class="category corner-triangle top-left is-hidden">
+                                    <li class="go-back">
                                         <a href="#">
-                                            <i class="fas fa-th d-inline"></i>
-                                            <span>Courses</span>
-                                            <span class="has-sub-category">
-                                                <i class="fas fa-angle-right"></i>
-                                            </span>
+                                            <i class="fas fa-angle-left"></i> Menú
                                         </a>
-
-                                        <ul class="category corner-triangle top-left is-hidden">
-
-                                            <li class="go-back">
-                                                <a href="#">
-                                                    <i class="fas fa-angle-left"></i>
-                                                    Menu
-                                                </a>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 1
-                                            ====================================== -->
-
-                                            <li class="has-children">
-
-                                                <a href="#">
-                                                    <span class="icon">
-                                                        <i class="fas fa-desktop"></i>
-                                                    </span>
-                                                    <span>Web Design</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="courses.html">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-desktop"></i>
-                                                            </span>
-                                                            Web Design
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Responsive Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">WordPress Theme</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Bootstrap</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">HTML &amp; CSS</a>
-                                                    </li>
-                                                </ul>
-
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 2
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fas fa-pencil-alt"></i>
-                                                    </span>
-                                                    <span>Graphic Design</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-pencil-alt"></i>
-                                                            </span>
-                                                            Graphic Design
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Photoshop</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Adobe Illustrator</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Drawing</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Logo Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Digital Art</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 3
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fas fa-male"></i>
-                                                    </span>
-                                                    <span>User Experience</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-male"></i>
-                                                            </span>
-                                                            User Experience
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">User Experience Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Mobile App Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">User Interface</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Design Thinking</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Figma</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Prototyping</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 4
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fas fa-magic"></i>
-                                                    </span>
-                                                    <span>Interior Design</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-magic"></i>
-                                                            </span>
-                                                            Interior Design
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Color Theory</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Lighting Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">SketchUp</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Home Improvement</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">3D Lighting</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 5
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fas fa-cube"></i>
-                                                    </span>
-                                                    <span>3D and Animation</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-cube"></i>
-                                                            </span>
-                                                            3D and Animation
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Blender</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Motion Graphics</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">After Effects</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Maya</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">zBrush</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Character Modeling</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 6
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fas fa-user-secret"></i>
-                                                    </span>
-                                                    <span>Fashion</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fas fa-user-secret"></i>
-                                                            </span>
-                                                            Fashion
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Fashion Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Sewing</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">T-shirt Design</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="courses.html">Jewelry Design</a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Categoria 7
-                                            ====================================== -->
-
-                                            <li class="has-children">
-                                                <a href>
-                                                    <span class="icon">
-                                                        <i class="fab fa-500px"></i>
-                                                    </span>
-                                                    <span>Frontend Development With Vue.js</span>
-                                                    <span class="has-sub-category">
-                                                        <i class="fas fa-angle-right"></i>
-                                                    </span>
-                                                </a>
-                                                <ul class="sub-category is-hidden">
-                                                    <li class="go-back-menu">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            Menu
-                                                        </a>
-                                                    </li>
-                                                    <li class="go-back">
-                                                        <a href="#">
-                                                            <i class="fas fa-angle-left"></i>
-                                                            <span class="icon">
-                                                                <i class="fab fa-500px"></i>
-                                                            </span>
-                                                            Frontend Development With Vue.js
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <!-- =====================================
-                                            Todos los cursos
-                                            ====================================== -->
-
-                                            <li class="all-category-devided">
-                                                <a href="courses.html">
-                                                    <span class="icon">
-                                                        <i class="fa fa-align-justify"></i>
-                                                    </span>
-                                                    <span>All courses</span>
-                                                </a>
-                                            </li>
-
-                                        </ul>
-
                                     </li>
 
-                                    <div class="mobile-menu-helper-bottom"></div>
+                                    <?php foreach ($categories as $cat): ?>
+                                        <li>
+                                            <a href="/courses?category=<?php echo urlencode($cat->url_category); ?>">
+                                                <span class="icon">
+                                                    <i class="<?php echo TemplateController::h($cat->icon_category ?: 'fas fa-book'); ?>"></i>
+                                                </span>
+                                                <span><?php echo TemplateController::h($cat->name_category); ?></span>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
 
+                                    <li class="all-category-devided">
+                                        <a href="/courses">
+                                            <span class="icon"><i class="fas fa-align-justify"></i></span>
+                                            <span>Todos los cursos</span>
+                                        </a>
+                                    </li>
                                 </ul>
+                            </li>
 
+                            <div class="mobile-menu-helper-bottom"></div>
+                        </ul>
+                    </div>
+
+                    <!-- Buscador Conectado al Catálogo -->
+                    <form class="inline-form" action="/courses" method="get" style="width: 100%;">
+                        <div class="input-group search-box mobile-search">
+                            <input
+                                type="text"
+                                name="search"
+                                class="form-control"
+                                value="<?php echo TemplateController::h($_GET['search'] ?? ''); ?>"
+                                placeholder="Buscar cursos de ingeniería, BIM, gestión..."
+                            >
+                            <div class="input-group-append">
+                                <button class="btn" type="submit" title="Buscar">
+                                    <i class="fas fa-search"></i>
+                                </button>
                             </div>
+                        </div>
+                    </form>
 
-                            <!-- =====================================
-                            Buscador
-                            ====================================== -->
+                    <!-- Carrito de Compras Dinámico -->
+                    <?php
+                        $cartTotal = 0.0;
+                        foreach ($cartCourses as $cc) {
+                            $cartTotal += CoursesController::effectivePrice($cc, $colegiadoBenefit);
+                        }
+                    ?>
+                    <div class="cart-box menu-icon-box" id="cart_items">
+                        <div class="icon">
+                            <a href="/checkout" title="Ver carrito de compras">
+                                <i class="fas fa-shopping-cart"></i>
+                            </a>
+                            <span class="number"><?php echo count($cartCourses); ?></span>
+                        </div>
 
-                            <form
-                                class="inline-form"
-                                style="width: 100%;"
-                            >
-                                <div class="input-group search-box mobile-search">
-                                    <input
-                                        type="text"
-                                        name="query"
-                                        class="form-control"
-                                        placeholder="Search for courses"
-                                    >
-                                    <button
-                                        class="btn"
-                                        type="submit"
-                                    >
-                                        <i class="fas fa-search"></i>
-                                    </button>
-                                </div>
-                            </form>
-
-                            <!-- =====================================
-                            Shopping Cart
-                            ====================================== -->
-
-                            <div
-                                class="cart-box menu-icon-box"
-                                id="cart_items"
-                            >
-
-                                <div class="icon">
-                                    <a href="shopping_cart.html">
-                                        <i class="fas fa-shopping-cart"></i>
-                                    </a>
-                                    <span class="number">1</span>
-                                </div>
-
-                                <div
-                                    class="dropdown course-list-dropdown corner-triangle top-right"
-                                    
-                                >
-                                    <div class="list-wrapper">
-                                        <div class="item-list">
-                                            <ul>
+                        <div class="dropdown course-list-dropdown corner-triangle top-right">
+                            <?php if (!empty($cartCourses)): ?>
+                                <div class="list-wrapper">
+                                    <div class="item-list">
+                                        <ul>
+                                            <?php foreach ($cartCourses as $item): ?>
+                                                <?php
+                                                    $eff = CoursesController::effectivePrice($item, $colegiadoBenefit);
+                                                    $compareOrig = max((float) ($item->price_course ?? 0), CoursesController::basePrice($item));
+                                                ?>
                                                 <li>
                                                     <div class="item clearfix">
-
                                                         <div class="item-image">
-
-                                                            <a href>
+                                                            <a href="/course/<?php echo urlencode($item->url_course); ?>">
                                                                 <img
-                                                                    src="/views/assets/img/course_thumbnail_default_12.jpg"
-                                                                    alt
+                                                                    src="<?php echo TemplateController::h($item->image_course); ?>"
+                                                                    alt="<?php echo TemplateController::h($item->title_course); ?>"
                                                                     class="img-fluid"
                                                                 >
                                                             </a>
-
                                                         </div>
-
                                                         <div class="item-details">
-
-                                                            <a href="#">
+                                                            <a href="/course/<?php echo urlencode($item->url_course); ?>">
                                                                 <div class="course-name">
-                                                                    WordPress Theme Development with Bootstrap
+                                                                    <?php echo TemplateController::h($item->title_course); ?>
                                                                 </div>
-                                                                <div class="instructor-name">John Doe</div>
+                                                                <div class="instructor-name">
+                                                                    <?php echo TemplateController::h($item->instructor_course); ?>
+                                                                </div>
                                                                 <div class="item-price">
-                                                                    <span class="current-price">$10</span>
-                                                                    <span class="original-price">$11.99</span>
+                                                                    <span class="current-price"><?php echo TemplateController::formatPrice($eff); ?></span>
+                                                                    <?php if ($compareOrig > $eff && $eff > 0): ?>
+                                                                        <span class="original-price"><?php echo TemplateController::formatPrice($compareOrig); ?></span>
+                                                                    <?php endif; ?>
                                                                 </div>
-
                                                             </a>
-
                                                         </div>
-
                                                     </div>
-
                                                 </li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    </div>
 
-                                            </ul>
-
-                                        </div>
-
-                                        <div class="dropdown-footer">
-
-                                            <div class="cart-total-price clearfix">
-
-                                                <span>Total:</span>
-
-                                                <div class="float-end">
-
-                                                    <span class="current-price"></span>
-                                                    <!-- <span class="original-price">$94.99</span> -->
-
-                                                </div>
-
+                                    <div class="dropdown-footer">
+                                        <div class="cart-total-price clearfix">
+                                            <span>Total:</span>
+                                            <div class="float-right">
+                                                <span class="current-price font-weight-bold"><?php echo TemplateController::formatPrice($cartTotal); ?></span>
                                             </div>
-
-                                            <a href="#">Go to cart</a>
-
                                         </div>
-
+                                        <a href="/checkout">Ir al carrito</a>
                                     </div>
-
-                                    <div class="empty-box text-center d-none">
-                                        <p>Your cart is empty.</p>
-                                        <a href="#">Keep Shopping</a>
-                                    </div>
-
                                 </div>
-
-                            </div>
-
-                            <span class="signin-box-move-desktop-helper"></span>
-
-                            <!-- =====================================
-                            Login and Register
-                            ====================================== -->
-
-                            <div class="sign-in-box btn-group">
-
-                                <a
-                                    href="/login"
-                                    class="btn btn-sign-in"
-                                >
-                                    Iniciar sesión
-                                </a>
-
-                                <a
-                                    href="/register"
-                                    class="btn btn-sign-up"
-                                >
-                                    Registrarse
-                                </a>
-
-                            </div>
-
-                        </nav>
-
+                            <?php else: ?>
+                                <div class="empty-box text-center p-3">
+                                    <p class="mb-2">Tu carrito está vacío.</p>
+                                    <a href="/courses" class="btn btn-sm">Explorar cursos</a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
-                </div>
+                    <span class="signin-box-move-desktop-helper"></span>
 
+                    <!-- Acceso / Sesión de Usuario -->
+                    <div class="sign-in-box btn-group">
+                        <?php if ($currentUser): ?>
+                            <div class="cip-user-nav">
+                                <a href="/profile" class="btn btn-user-pill" title="Mi perfil y estado CIP">
+                                    <i class="fas fa-user-circle mr-1"></i>
+                                    <?php echo TemplateController::h($currentUser->name_user ?: 'Mi Perfil'); ?>
+                                    <?php if (!empty($colegiadoBenefit['is_habilitado'])): ?>
+                                        <span class="badge badge-success ml-1" style="font-size:10px;">CIP -<?php echo (int) $colegiadoBenefit['discount_pct']; ?>%</span>
+                                    <?php endif; ?>
+                                </a>
+                                <a href="/my-courses" class="btn btn-sign-in" title="Mis cursos matriculados">
+                                    <i class="fas fa-book-reader mr-1"></i> Cursos
+                                </a>
+                                <?php if (($currentUser->rol_user ?? '') === 'admin'): ?>
+                                    <a href="<?php echo TemplateController::h(WebConfig::cmsUrl()); ?>" target="_blank" class="btn btn-sign-up" title="Abrir Panel Administrativo CMS">
+                                        <i class="fas fa-cogs mr-1"></i> CMS
+                                    </a>
+                                <?php endif; ?>
+                                <a href="/logout" class="btn btn-sign-in" title="Cerrar sesión">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                </a>
+                            </div>
+                        <?php else: ?>
+                            <a href="/login" class="btn btn-sign-in">Iniciar sesión</a>
+                            <a href="/register" class="btn btn-sign-up">Registrarse</a>
+                        <?php endif; ?>
+                    </div>
+
+                </nav>
             </div>
-
-        </section>
+        </div>
+    </div>
+</section>

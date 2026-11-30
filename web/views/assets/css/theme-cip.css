@@ -1,0 +1,615 @@
+/* ============================================================================
+   TEMA INSTITUCIONAL ACADEMIA CIP — EJECUTIVO PROFESIONAL
+   Paleta establecida:
+     - Guinda Principal (Header / Acentos): #6C0E10 / #4E090B
+     - Negro Profundo (Contraste / Barras): #111111 / #1F1F23
+     - Blanco Puro y Grises Neutros:        #FFFFFF / #F4F5F7 / #E5E7EB
+   ============================================================================ */
+
+:root {
+    --cip-red: #6C0E10;
+    --cip-red-dark: #4E090B;
+    --cip-red-hover: #851316;
+    --cip-red-tint: #F8ECEC;
+    --cip-black: #111111;
+    --cip-charcoal: #1F1F23;
+    --cip-white: #FFFFFF;
+    --cip-surface: #FFFFFF;
+    --cip-bg: #F4F5F7;
+    --cip-border: #E5E7EB;
+    --cip-ink: #111111;
+    --cip-muted: #52525B;
+}
+
+body.gray-bg {
+    background-color: var(--cip-bg);
+    color: var(--cip-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cip-black);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Enlaces generales */
+a {
+    color: var(--cip-red);
+    transition: color 0.2s ease;
+}
+a:hover {
+    color: var(--cip-black);
+    text-decoration: none;
+}
+
+/* Botones principales: #6C0E10 con texto blanco puro */
+.btn,
+.btn-primary,
+.btn-cip {
+    background-color: var(--cip-red) !important;
+    border: 1px solid var(--cip-red) !important;
+    color: var(--cip-white) !important;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-cip:hover,
+.btn-cip:focus {
+    background-color: var(--cip-black) !important;
+    border-color: var(--cip-black) !important;
+    color: var(--cip-white) !important;
+    box-shadow: 0 3px 10px rgba(17, 17, 17, 0.22);
+}
+
+.btn-cip-dark,
+.btn-cip-gold {
+    background-color: var(--cip-black) !important;
+    border: 1px solid var(--cip-black) !important;
+    color: var(--cip-white) !important;
+    font-weight: 600;
+}
+.btn-cip-dark:hover,
+.btn-cip-dark:focus,
+.btn-cip-gold:hover,
+.btn-cip-gold:focus {
+    background-color: var(--cip-red) !important;
+    border-color: var(--cip-red) !important;
+    color: var(--cip-white) !important;
+}
+
+.btn-outline-cip {
+    background-color: var(--cip-white) !important;
+    border: 1px solid var(--cip-black) !important;
+    color: var(--cip-black) !important;
+    font-weight: 500;
+}
+.btn-outline-cip:hover {
+    background-color: var(--cip-black) !important;
+    border-color: var(--cip-black) !important;
+    color: var(--cip-white) !important;
+}
+
+/* ============================================================================
+   HEADER / MENÚ PRINCIPAL — COLOR ESTABLECIDO #6C0E10 + BLANCO Y NEGRO
+   ============================================================================ */
+section.menu-area {
+    background-color: #6C0E10 !important;
+    background-image: none !important;
+    border-bottom: 3px solid #111111;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+section.menu-area .navbar,
+section.menu-area .navbar.bg-light {
+    background: transparent !important;
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+
+section.menu-area .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cip-white) !important;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+section.menu-area .navbar-brand .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+section.menu-area .navbar-brand .brand-text {
+    line-height: 1.15;
+}
+
+section.menu-area .navbar-brand .brand-text span {
+    display: block;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+section.menu-area .navbar-brand .brand-text small {
+    display: block;
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Enlace Categorías en Header */
+.mobile-main-nav > li > a {
+    color: #FFFFFF !important;
+    font-weight: 500;
+    font-size: 14px;
+}
+.mobile-main-nav > li > a:hover {
+    color: #FFFFFF !important;
+    background-color: rgba(17, 17, 17, 0.32) !important;
+    border-radius: 5px;
+}
+.mobile-main-nav > li > a i {
+    color: #FFFFFF;
+}
+
+.mobile-main-nav .category {
+    background: #FFFFFF !important;
+    border: 1px solid var(--cip-border);
+    border-top: 3px solid #111111;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+.mobile-main-nav .category li a {
+    color: #111111 !important;
+    font-weight: 500;
+}
+.mobile-main-nav .category li a:hover {
+    color: #6C0E10 !important;
+    background-color: #F4F5F7 !important;
+}
+.mobile-main-nav .category li a .icon i {
+    color: #6C0E10 !important;
+}
+
+/* Buscador en Header */
+.search-box input.form-control {
+    background: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 14px;
+    border-radius: 5px 0 0 5px !important;
+}
+.search-box input.form-control::placeholder {
+    color: #6B7280;
+}
+.search-box button.btn {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #FFFFFF !important;
+    border-radius: 0 5px 5px 0 !important;
+    font-weight: 500;
+}
+.search-box button.btn:hover {
+    background-color: #27272A !important;
+    border-color: #27272A !important;
+    color: #FFFFFF !important;
+}
+
+/* Carrito en Header */
+.cart-box .icon a {
+    color: #FFFFFF !important;
+}
+.cart-box .icon a:hover {
+    background-color: rgba(17, 17, 17, 0.35) !important;
+    color: #FFFFFF !important;
+}
+.cart-box .icon .number {
+    background-color: #111111 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+}
+
+.course-list-dropdown .dropdown-footer a {
+    background-color: #6C0E10 !important;
+    color: #FFFFFF !important;
+    font-weight: 500;
+}
+.course-list-dropdown .dropdown-footer a:hover {
+    background-color: #111111 !important;
+}
+
+/* Botones de Sesión en Header */
+.sign-in-box .btn-sign-in {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    color: #FFFFFF !important;
+    margin-right: 6px;
+    border-radius: 5px !important;
+    padding: 7px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+.sign-in-box .btn-sign-in:hover {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #FFFFFF !important;
+}
+
+.sign-in-box .btn-sign-up {
+    background-color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    color: #6C0E10 !important;
+    border-radius: 5px !important;
+    padding: 7px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+.sign-in-box .btn-sign-up:hover {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #FFFFFF !important;
+}
+
+.cip-user-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.cip-user-nav .btn-user-pill {
+    background: #111111 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: #FFFFFF !important;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 5px;
+}
+.cip-user-nav .btn-user-pill:hover {
+    background: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: #6C0E10 !important;
+}
+
+/* ============================================================================
+   HERO BANNER (PORTADA) — CONTRASTE NEGRO + #6C0E10 + BLANCO
+   ============================================================================ */
+section.home-banner-area {
+    position: relative;
+    background-position: center center;
+    background-size: cover;
+}
+section.home-banner-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(17, 17, 17, 0.90) 0%, rgba(108, 14, 16, 0.80) 58%, rgba(17, 17, 17, 0.84) 100%);
+    z-index: 1;
+}
+section.home-banner-area .container-lg {
+    position: relative;
+    z-index: 2;
+}
+.home-banner-wrap h2 {
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 36px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+.home-banner-wrap p {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+.home-banner-wrap .input-group .form-control {
+    border: none;
+    height: 46px;
+    font-size: 14.5px;
+    color: #111111;
+}
+.home-banner-wrap .input-group button.btn {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #FFFFFF !important;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+.home-banner-wrap .input-group button.btn:hover {
+    background-color: #6C0E10 !important;
+    border-color: #6C0E10 !important;
+    color: #FFFFFF !important;
+}
+
+/* ============================================================================
+   BARRA DE BENEFICIOS (HIGHLIGHTS) — NEGRO SOBRIO + ACENTO #6C0E10
+   ============================================================================ */
+section.home-fact-area {
+    background: #111111 !important;
+    border-top: 3px solid #6C0E10;
+    border-bottom: 1px solid #27272A;
+    color: #FFFFFF !important;
+    padding: 22px 0;
+}
+.home-fact-box i {
+    color: #FFFFFF !important;
+    font-size: 30px;
+    margin-right: 15px;
+}
+.home-fact-box h4 {
+    color: #FFFFFF !important;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+.home-fact-box p {
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-size: 13.5px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+/* ============================================================================
+   ENCABEZADOS DE PÁGINAS Y CURSOS (#6C0E10 + NEGRO + BLANCO)
+   ============================================================================ */
+section.category-header-area,
+section.course-header-area {
+    background-color: #6C0E10 !important;
+    background-image: linear-gradient(135deg, #6C0E10 0%, #4E090B 100%) !important;
+    border-bottom: 3px solid #111111;
+    color: #FFFFFF !important;
+}
+section.category-header-area .breadcrumb {
+    background: transparent;
+    padding-left: 0;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+}
+section.category-header-area .breadcrumb-item,
+section.category-header-area .breadcrumb-item a,
+section.category-header-area .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.80) !important;
+    font-weight: 400;
+}
+section.category-header-area .breadcrumb-item.active {
+    color: #FFFFFF !important;
+    font-weight: 500;
+}
+section.category-header-area h1.category-name,
+section.course-header-area h1.title {
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 28px;
+}
+section.course-header-area .subtitle,
+section.course-header-area .rating-row,
+section.course-header-area .created-row,
+section.course-header-area .created-row a {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 400;
+}
+section.course-header-area .course-badge {
+    background-color: #111111 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* ============================================================================
+   TARJETAS DE CURSOS Y FILTROS (BLANCO PURO + NEGRO + #6C0E10)
+   ============================================================================ */
+.course-carousel-title {
+    color: #111111 !important;
+    font-weight: 700;
+    font-size: 22px;
+    border-left: 4px solid #6C0E10;
+    padding-left: 12px;
+    margin-bottom: 20px;
+}
+
+.course-box {
+    border: 1px solid var(--cip-border);
+    border-top: 3px solid #6C0E10;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    background: #FFFFFF;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.course-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.10);
+    border-color: #D1D5DB;
+}
+.course-box .course-image img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+}
+.course-box .course-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+.course-box .course-details .title {
+    color: #111111 !important;
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.4;
+    min-height: 40px;
+}
+.course-box .course-details .title:hover {
+    color: #6C0E10 !important;
+}
+.course-box .course-details .instructors {
+    color: var(--cip-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+.course-box .course-details .price {
+    color: #6C0E10 !important;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+.course-box .course-details .price small {
+    color: #71717A;
+    text-decoration: line-through;
+    margin-right: 6px;
+    font-weight: 400;
+    font-size: 13px;
+}
+.course-category-pill {
+    display: inline-block;
+    background: #111111;
+    color: #FFFFFF;
+    border: 1px solid #111111;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.rating i.filled {
+    color: #6C0E10 !important;
+}
+
+/* Filtros laterales */
+.filter-area .card {
+    border: 1px solid var(--cip-border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+.filter-area .filter-card-header {
+    background: #6C0E10 !important;
+    color: #FFFFFF !important;
+    border-bottom: 2px solid #111111;
+}
+.filter-area .filter-card-header h6 {
+    color: #FFFFFF !important;
+    font-weight: 600;
+    font-size: 14px;
+}
+.filter-area .filter_type h6 {
+    color: #111111;
+    font-weight: 600;
+    font-size: 14px;
+}
+.filter-area .filter_type label {
+    font-weight: 400;
+    font-size: 13.5px;
+    color: #111111;
+}
+.custom-radio:checked + label:before {
+    border-color: #6C0E10 !important;
+}
+.custom-radio:checked + label:after {
+    background: #6C0E10 !important;
+}
+
+/* ============================================================================
+   DETALLE DEL CURSO Y FORMULARIOS (LOGIN / REGISTER / CHECKOUT / PROFILE)
+   ============================================================================ */
+.course-sidebar {
+    border: 1px solid var(--cip-border);
+    border-top: 3px solid #6C0E10;
+    border-radius: 6px;
+    background: #FFFFFF;
+}
+.course-curriculum-accordion .lecture-group-title {
+    border-left: 3px solid #6C0E10;
+    background-color: #F4F5F7;
+    cursor: pointer;
+}
+.course-curriculum-accordion .lecture-group-title .title {
+    color: #111111;
+    font-weight: 600;
+}
+.user-dashboard-box {
+    border: 1px solid var(--cip-border);
+    border-top: 3px solid #6C0E10;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.06);
+}
+.content-title-box .title {
+    color: #111111 !important;
+    font-weight: 700;
+}
+.user-dashboard-content .form-label,
+.user-dashboard-content label {
+    color: #111111 !important;
+    font-weight: 500;
+    font-size: 14px;
+}
+.hidden {
+    display: none !important;
+}
+
+/* ============================================================================
+   FOOTER — NEGRO PROFESIONAL + BORDE #6C0E10 + TEXTO BLANCO
+   ============================================================================ */
+footer.footer-area {
+    background: #111111 !important;
+    border-top: 3px solid #6C0E10;
+    color: #FFFFFF !important;
+    padding: 30px 0;
+    margin-top: 48px;
+}
+footer.footer-area .copyright-text {
+    color: rgba(255, 255, 255, 0.80) !important;
+    font-size: 13.5px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+footer.footer-area .copyright-text strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+footer.footer-area .footer-menu .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 400;
+    font-size: 13.5px;
+}
+footer.footer-area .footer-menu .nav-link:hover {
+    color: #FFFFFF !important;
+    text-decoration: underline;
+}
+
+/* Alertas flash */
+.cip-flash-wrapper {
+    margin-top: 16px;
+}

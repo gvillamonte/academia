@@ -1,7 +1,5 @@
 <?php
 
-include "modules/hero/hero.php";
-include "modules/highlights/highlights.php";
-include "modules/couses/courses.php";
-
-?>
+include __DIR__ . '/modules/hero/hero.php';
+include __DIR__ . '/modules/highlights/highlights.php';
+include __DIR__ . '/modules/courses/courses.php';

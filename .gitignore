@@ -17,10 +17,20 @@ php_error_log
 # Configuración sensible y entorno
 .env
 .env.*
+!.env.example
 config/secrets.php
+*.pem
+*.ppk
+
+# Binarios locales
+phpunit.phar
 
 # Archivos temporales del sistema operativo y editores
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Dependencias de desarrollo y caché de pruebas (PHPUnit)
+/vendor/
+.phpunit.result.cache

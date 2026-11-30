@@ -1,6 +1,10 @@
 Options All -Indexes
 Options -MultiViews
 
+<FilesMatch "(php_error_log|\.env|\.sql)$">
+    Require all denied
+</FilesMatch>
+
 RewriteEngine On
 
 RewriteCond %{REQUEST_FILENAME} !-f

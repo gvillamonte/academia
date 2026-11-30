@@ -1,37 +1,98 @@
-$(document).ready(function() {
-    $('.dd').nestable({
-          'maxDepth' : 1
-       });
-       $('#serialization').val(window.JSON.stringify($('.dd').nestable('serialize')));
-       $('.tagsInput').tagsInput({
-         'width':'100%',
-         'interactive':true,
-         'delimiter': ',',   // Or a string with a single delimiter. Ex: ';'
-         'removeWithBackspace' : true,
-         'minChars' : 0,
-         'maxChars' : 0, // if not provided there is no limit
-         'placeholderColor' : '#666666'
-       });
-});
-$('.dd').on('change', function() {
-  var updatedSerialization = window.JSON.stringify($('.dd').nestable('serialize'));
-  var url = $('#ajax_url_for_serialization').val();
-  $('#serialization').val(updatedSerialization);
-  updateSerialization(url, updatedSerialization);
-});
+/* ============================================================================
+   Funciones Interactivas — Portal Web Academia CIP
+   ============================================================================ */
 
-function updateSerialization(url, updatedSerialization) {
+function toggleForm(formType) {
+    if (formType === 'login') {
+        $('.login-form').removeClass('hidden');
+        $('.forgot-password-form, .register-form').addClass('hidden');
+    } else if (formType === 'registration') {
+        $('.register-form').removeClass('hidden');
+        $('.login-form, .forgot-password-form').addClass('hidden');
+    } else if (formType === 'forgot_password') {
+        $('.forgot-password-form').removeClass('hidden');
+        $('.login-form, .register-form').addClass('hidden');
+    }
+}
 
-    // $.ajax(function() {
-    //     type : 'POST',
-    //     url : url,
-    //     data : { updatedSerialization : updatedSerialization },
-    //     success : function() {
-    //         console.log('updated');
-    //     }
-    // });
+// Alias por compatibilidad
+function toggoleForm(formType) {
+    toggleForm(formType);
+}
 
-    $.post(url, {updatedSerialization : updatedSerialization}, function(response){
-        $('#reload_section').html(response);
+function addToCart(courseId, redirectAfter) {
+    $.ajax({
+        url: '/ajax/cart.ajax.php',
+        type: 'POST',
+        dataType: 'json',
+        data: { action: 'add', course_id: courseId },
+        success: function (res) {
+            if (res && typeof res.count !== 'undefined') {
+                $('#cart_items .number').text(res.count);
+            }
+            if (typeof toastr !== 'undefined' && res && res.message) {
+                if (res.added) {
+                    toastr.success(res.message, 'Carrito de compras');
+                } else {
+                    toastr.info(res.message, 'Carrito de compras');
+                }
+            }
+            if (redirectAfter) {
+                window.location.href = '/checkout';
+            } else {
+                setTimeout(function () {
+                    window.location.reload();
+                }, 650);
+            }
+        },
+        error: function () {
+            if (typeof toastr !== 'undefined') {
+                toastr.error('No se pudo agregar el curso al carrito.', 'Error');
+            }
+        }
     });
 }
+
+function removeFromCart(courseId) {
+    $.ajax({
+        url: '/ajax/cart.ajax.php',
+        type: 'POST',
+        dataType: 'json',
+        data: { action: 'remove', course_id: courseId },
+        success: function (res) {
+            if (typeof toastr !== 'undefined' && res && res.message) {
+                toastr.info(res.message, 'Carrito de compras');
+            }
+            window.location.reload();
+        }
+    });
+}
+
+function handleCartItems(el) {
+    var courseId = $(el).data('course-id') || $(el).attr('id');
+    addToCart(courseId, false);
+}
+
+function handleBuyNow(el) {
+    var courseId = $(el).data('course-id') || String($(el).attr('id') || '').replace('course_', '');
+    addToCart(courseId, true);
+}
+
+$(document).ready(function () {
+    if (typeof toastr !== 'undefined') {
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            positionClass: 'toast-bottom-right',
+            timeOut: '3000'
+        };
+    }
+
+    if ($('.dd').length && typeof $.fn.nestable === 'function') {
+        $('.dd').nestable({ maxDepth: 1 });
+    }
+
+    if ($('.tagsInput').length && typeof $.fn.tagsinput === 'function') {
+        $('.tagsInput').tagsinput();
+    }
+});

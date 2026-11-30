@@ -1,28 +1,28 @@
 <?php
 
-/*=============================================
-=            Depuración de errores            =
-=============================================*/
-define('DIR',__DIR__);
-ini_set("display_errors", 1);
-ini_set("log_errors", 1);
-ini_set("error_log", DIR."/php_error_log");
-
-if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
-	session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-/*======================================
-=            Requerimientos            =
-======================================*/
+/*=============================================
+Configuración y depuración de errores
+=============================================*/
+define('DIR', __DIR__);
 
-require_once "controllers/template.controller.php";
+require_once __DIR__ . '/config/config.php';
+
+$isLocal = WebConfig::get('APP_ENV', 'local') === 'local';
+ini_set('display_errors', $isLocal ? '1' : '0');
+ini_set('log_errors', '1');
+ini_set('error_log', DIR . '/php_error_log');
 
 /*=============================================
-=            Plantilla                        =
+Requerimientos MVC
 =============================================*/
+require_once __DIR__ . '/controllers/template.controller.php';
 
+/*=============================================
+Plantilla Principal
+=============================================*/
 $index = new TemplateController();
-$index ->index();
-
-?>
+$index->index();

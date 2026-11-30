@@ -1,472 +1,355 @@
 <!-- =====================================
-    course-content-area
-     ====================================== -->
+Contenido y Temario del Curso
+====================================== -->
 
-    <section class="course-content-area">
+<section class="course-content-area py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Columna Principal -->
+            <div class="col-12 col-lg-8 mb-4">
 
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-12 d-block d-lg-none">
-                    <div class="mt-3">
-                        <div class="preview-video-box">
-                            <a data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">
-                                <img src="views/assets/img/course_thumbnail_default_12.jpg" alt="" class="img-fluid">
-                                <span class="preview-text">Preview this course</span>
-                                <span class="play-btn"></span>
-                            </a>
-                        </div>
-                        <div class="course-sidebar-text-box">
-                            <div class="price">
-                                <span class="current-price"><span class="current-price">$9.99</span></span>
-                                <span class="original-price">$87.99</span>
-                                <input type="hidden" id="total_price_of_checking_out" value="$3">
-                            </div>
-
-
-                            <div class="buy-btns">
-                                <a href="javascript::" class="btn btn-buy-now" id="course_1"
-                                    onclick="handleBuyNow(this)">Buy now</a>
-                                <button class="btn btn-add-cart" type="button" id="1"
-                                    onclick="handleCartItems(this)">Add to cart</button>
-                            </div>
-
-
-                            <div class="includes">
-                                <div class="title"><b>Includes:</b></div>
-                                <ul>
-                                    <li>
-                                        <i class="far fa-file-video"></i>00:00:00 Hours On demand videos
-                                    </li>
-                                    <li><i class="far fa-file"></i>1 Lessons</li>
-                                    <li><i class="far fa-compass"></i>Full lifetime access</li>
-                                    <li><i class="fas fa-mobile-alt"></i>Access on mobile and tv</li>
-                                </ul>
-                            </div>
-                        </div>
+                <!-- Descripción -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h4 class="font-weight-bold mb-3" style="color: #2C2F36;">Descripción del curso</h4>
+                        <p class="mb-0"><?php echo nl2br(TemplateController::h($course->description_course)); ?></p>
                     </div>
                 </div>
 
-                <div class="col-12 col-lg-8">
-
-                    <div class="what-you-get-box">
-                        <div class="what-you-get-title">What will i learn?</div>
+                <!-- Lo que aprenderás -->
+                <?php if (!empty($whatLearn)): ?>
+                    <div class="what-you-get-box mb-4">
+                        <div class="what-you-get-title">¿Qué aprenderás en este curso?</div>
                         <ul class="what-you-get__items">
-                            <li>Have the skills to start making money on the side, as a casual freelancer, or full time
-                                as a work-from-home freelancer</li>
-                            <li>Easily create a beautiful HTML & CSS website with Bootstrap (that doesn't look like
-                                generic Bootstrap websites!)</li>
-                            <li>Convert any static HTML & CSS website into a Custom WordPress Theme</li>
-                            <li>Have a thorough understanding of utilizing PHP to create WordPress websites & themes
-                            </li>
-                            <li>Feel comfortable with the process of turning static websites into dynamic WordPress
-                                websites</li>
-                            <li>Fully understand how to use Custom Post Types and Advanced Custom Fields in WordPress
-                            </li>
+                            <?php foreach ($whatLearn as $item): ?>
+                                <li><?php echo TemplateController::h($item); ?></li>
+                            <?php endforeach; ?>
                         </ul>
                     </div>
+                <?php endif; ?>
 
-                    <br>
-
-                    <div class="course-curriculum-box">
-                        <div class="course-curriculum-title clearfix">
-                            <div class="title float-start">Curriculum for this course</div>
-                            <div class="float-end">
-                                <span class="total-lectures">
-                                    4 Lessons </span>
-                                <span class="total-time">
-                                    00:55:00 Hours </span>
-                            </div>
-                        </div>
-                        <div class="course-curriculum-accordion">
-                            <div class="lecture-group-wrapper">
-                                <div class="lecture-group-title clearfix" data-bs-toggle="collapse"
-                                    data-bs-target="#collapse1" aria-expanded="true">
-                                    <div class="title float-start">
-                                        Getting Started With This Course </div>
-                                    <div class="float-end">
-                                        <span class="total-lectures">
-                                            2 Lessons </span>
-                                        <span class="total-time">
-                                            00:40:00 Hours </span>
-                                    </div>
-                                </div>
-
-                                <div id="collapse1" class="lecture-list collapse show">
-                                    <ul>
-                                        <li class="lecture has-preview">
-                                            <span class="lecture-title">What Is WordPress?</span>
-                                            <span class="lecture-time float-end">00:20:00</span>
-                                            <!-- <span class="lecture-preview float-end" data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">Preview</span> -->
-                                        </li>
-                                        <li class="lecture has-preview">
-                                            <span class="lecture-title">Code The Basic Webpage Layout</span>
-                                            <span class="lecture-time float-end">00:20:00</span>
-                                            <!-- <span class="lecture-preview float-end" data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">Preview</span> -->
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="lecture-group-wrapper">
-                                <div class="lecture-group-title clearfix" data-bs-toggle="collapse"
-                                    data-bs-target="#collapse2" aria-expanded="false">
-                                    <div class="title float-start">
-                                        Iframe Section </div>
-                                    <div class="float-end">
-                                        <span class="total-lectures">
-                                            2 Lessons </span>
-                                        <span class="total-time">
-                                            00:15:00 Hours </span>
-                                    </div>
-                                </div>
-
-                                <div id="collapse2" class="lecture-list collapse ">
-                                    <ul>
-                                        <li class="lecture has-preview">
-                                            <span class="lecture-title">Google Doc</span>
-                                            <span class="lecture-time float-end">00:10:00</span>
-                                            <!-- <span class="lecture-preview float-end" data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">Preview</span> -->
-                                        </li>
-                                        <li class="lecture has-preview">
-                                            <span class="lecture-title">Google PDF</span>
-                                            <span class="lecture-time float-end">00:05:00</span>
-                                            <!-- <span class="lecture-preview float-end" data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">Preview</span> -->
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
+                <!-- Temario del curso (Lecciones desde API) -->
+                <div class="course-curriculum-box mb-4" id="temarioCurso">
+                    <div class="course-curriculum-title clearfix mb-3">
+                        <div class="title float-left">Temario del curso</div>
+                        <div class="float-right">
+                            <span class="total-lectures mr-3">
+                                <i class="fas fa-play-circle mr-1"></i><?php echo count($lessons); ?> lecciones
+                            </span>
+                            <span class="total-time">
+                                <i class="far fa-clock mr-1"></i><?php echo TemplateController::h($course->duration_course); ?> horas
+                            </span>
                         </div>
                     </div>
 
-
-
-                    <div class="requirements-box">
-                        <div class="requirements-title">Requirements</div>
-                        <div class="requirements-content">
-                            <ul class="requirements__list">
-                                <li>Have a basic understanding of HTML, CSS and PHP (all courses I offer)
-                                </li>
-                                <li>Have access to a code editor, free or otherwise. I suggest Coda 2, as
-                                    that's the editor I use exclusively.</li>
-                                <li>An Internet connection is required.</li>
-                                <li>A fresh copy of Bootstrap and WordPress (we will go over this in the
-                                    beginning of the course).</li>
-                                <li>Download & Install MAMP (or alternatives — we cover this in the course)
-                                </li>
-                            </ul>
+                    <?php if (empty($groupedLessons)): ?>
+                        <div class="alert alert-light border">
+                            Las lecciones de este curso estarán disponibles próximamente en el aula virtual.
                         </div>
-                    </div>
-
-                    <div class="description-box view-more-parent expanded">
-
-                        <div class="description-title">Description</div>
-                        <div class="description-content-wrap">
-                            <div class="description-content">
-                                <div class="course-description">
-                                    <p><b>Do you want to supercharge your HTML, CSS &amp; PHP knowledge and
-                                            learn how to turn them into a real business that can make you
-                                            more money as a freelancer?</b></span><br></p>
-                                    <p xss="removed">Whether you're a freelance designer, entrepreneur,
-                                        employee for a company, code hobbyist, or looking for a new career —
-                                        this course gives you an immensely valuable skill that will enable
-                                        you to either:</p>
-                                    <p xss="removed"><span xss="removed"><b>Make money on the
-                                                side</b></span></p>
-                                    <p xss="removed">So you can save up for that Hawaiian vacation you've
-                                        been wanting, help pay off your debt, your car, your mortgage, or
-                                        simply just to have bonus cash laying around.</p>
-                                    <p xss="removed"><span xss="removed"><b>Create a full-time
-                                                income</b></span></p>
-                                    <p xss="removed">WordPress developers have options. Many developers make
-                                        a generous living off of creating custom WordPress themes and
-                                        selling them on websites like ThemeForest. Freelance designers and
-                                        developers can also take on WordPress projects and make an extra
-                                        $1,000 - $5,000+ per month.</p>
-                                    <p xss="removed"><span xss="removed"><em><b>Who Should Take This
-                                                    Course?</b></em></span></p>
-                                    <p xss="removed"><span xss="removed"><b>Graphic &amp; Web
-                                                Designers</b></span></p>
-                                    <p xss="removed">Graphic designers are extremely talented, but ask them
-                                        to code their designs and they'll freeze up! This leaves them with
-                                        no other choice but to hire a web developer. Any professional
-                                        graphic designers knows web developers can be expensive.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="compare-box view-more-parent expanded has-hide">
-                        <div class="view-less" onclick="viewMore(this)">- View Less</div>
-                        <div class="compare-title">Other related courses</div>
-                        <div class="compare-courses-wrap">
-                        </div>
-                    </div>
-
-                    <div class="about-instructor-box">
-                        <div class="about-instructor-title">
-                            About the instructor
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                <div class="about-instructor-image">
-                                    <img src="views/assets/img/instructor1.jpg" alt=""
-                                        class="img-fluid">
-                                    <ul>
-                                        <!-- <li><i class="fas fa-star"></i><b>4.4</b> Average Rating</li> -->
-                                        <li><i class="fas fa-comment"></i><b>
-                                                0</b> Reviews</li>
-                                        <li><i class="fas fa-user"></i><b>
-                                                0</b> Students</li>
-                                        <li><i class="fas fa-play-circle"></i><b>
-                                                1</b> Courses</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="col-lg-8">
-                                <div class="about-instructor-details view-more-parent expanded has-hide">
-                                    <div class="instructor-name">
-                                        juan urrego
-                                    </div>
-                                    <div class="instructor-bio">
-                                        <p><span>Mi nombre es Juan Fernando Urrego, soy profesional en
-                                                Diseño Visual, programador y especialista en Administración
-                                                de la Informática Educativa. Dedicado tiempo completo a
-                                                la&nbsp;docencia en&nbsp;Desarrollo Web y Diseño
-                                                Interactivo. Fundador del portal de cursos&nbsp;Tutoriales a
-                                                tu Alcance. Soy un convencido de que la internet es la
-                                                oportunidad del conocimiento,&nbsp;la educación y los
-                                                empleos del futuro.</span></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="student-feedback-box">
-                        <div class="student-feedback-title">
-                            Student feedback
-                        </div>
-
-                        <div class="row">
-
-                            <div class="col-lg-3">
-                                <div class="average-rating">
-                                    <div class="num">0</div>
-                                    <div class="rating">
-                                        <i class="fas fa-star" style="color: #abb0bb;"></i>
-                                        <i class="fas fa-star" style="color: #abb0bb;"></i>
-                                        <i class="fas fa-star" style="color: #abb0bb;"></i>
-                                        <i class="fas fa-star" style="color: #abb0bb;"></i>
-                                        <i class="fas fa-star" style="color: #abb0bb;"></i>
-                                    </div>
-                                    <div class="title">Average rating</div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-9">
-                                <div class="individual-rating">
-                                    <ul>
-                                        <li>
-                                            <div class="progress">
-                                                <div class="progress-bar" style="width: 0%"></div>
-                                            </div>
-                                            <div>
-                                                <span class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star filled"></i>
-
-                                                </span>
-                                                <span>0%</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="progress">
-                                                <div class="progress-bar" style="width: 0%"></div>
-                                            </div>
-                                            <div>
-                                                <span class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-
-                                                </span>
-                                                <span>0%</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="progress">
-                                                <div class="progress-bar" style="width: 0%"></div>
-                                            </div>
-                                            <div>
-                                                <span class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-
-                                                </span>
-                                                <span>0%</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="progress">
-                                                <div class="progress-bar" style="width: 0%"></div>
-                                            </div>
-                                            <div>
-                                                <span class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-
-                                                </span>
-                                                <span>0%</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="progress">
-                                                <div class="progress-bar" style="width: 0%"></div>
-                                            </div>
-                                            <div>
-                                                <span class="rating">
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-
-                                                </span>
-                                                <span>0%</span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="reviews">
-                            <div class="reviews-title">Reviews</div>
-                            <ul>
-                                <li>
-                                    <div class="review-item">
-                                        <div class="row">
-                                            <div class="col-auto">
-                                                <div class="review-user-avatar">
-                                                    <img src="views/assets/img/student3.jpg" alt="Signe Thompson"
-                                                        class="rounded-circle" width="60" height="60">
-                                                </div>
-                                            </div>
-                                            <div class="col">
-                                                <div class="review-header">
-                                                    <h6 class="review-user-name mb-1">Signe Thompson</h6>
-                                                    <div class="review-meta mb-2">
-                                                        <span class="review-date text-muted">26-Nov-2023</span>
-                                                        <span class="review-rating ms-2">
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="far fa-star text-warning"></i>
-                                                            <span class="ms-1">(4)</span>
-                                                        </span>
-                                                    </div>
-                                                    <div class="review-content">
-                                                        <p class="text-muted mb-0">From the outset, the
-                                                            course structure impressed me with its
-                                                            thoughtful organization. Each module builds
-                                                            seamlessly upon the last, creating a logical and
-                                                            comprehensive learning journey. The content is
-                                                            delivered in a way that is both engaging and
-                                                            accessible, making complex concepts easy to
-                                                            grasp.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
+                    <?php else: ?>
+                        <div class="course-curriculum-accordion" id="curriculumAccordion">
+                            <?php $secIndex = 0; ?>
+                            <?php foreach ($groupedLessons as $sectionName => $secLessons): ?>
+                                <?php
+                                    $secIndex++;
+                                    $isOpen = (!empty($isEnrolled) || $secIndex === 1);
+                                ?>
+                                <div class="lecture-group-wrapper mb-2">
+                                    <div class="lecture-group-title clearfix" data-toggle="collapse"
+                                        data-target="#collapseSec<?php echo $secIndex; ?>"
+                                        aria-expanded="<?php echo $isOpen ? 'true' : 'false'; ?>">
+                                        <div class="title float-left">
+                                            <?php echo TemplateController::h($sectionName); ?>
                                         </div>
-                                </li>
-                                <li>
-                                    <div class="review-item">
-                                        <div class="row">
-                                            <div class="col-auto">
-                                                <div class="review-user-avatar">
-                                                    <img src="views/assets/img/student6.jpg" alt="Mathew Anderson"
-                                                        class="rounded-circle" width="60" height="60">
-                                                </div>
-                                            </div>
-                                            <div class="col">
-                                                <div class="review-header">
-                                                    <h6 class="review-user-name mb-1">Mathew Anderson</h6>
-                                                    <div class="review-meta mb-2">
-                                                        <span class="review-date text-muted">07-Jul-2019</span>
-                                                        <span class="review-rating ms-2">
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="fas fa-star text-warning"></i>
-                                                            <i class="far fa-star text-warning"></i>
-                                                            <span class="ms-1">(4)</span>
-                                                        </span>
-                                                    </div>
-                                                    <div class="review-content">
-                                                        <p class="text-muted mb-0">This course taught me a
-                                                            lot. Very effective!!</p>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div class="float-right">
+                                            <span class="total-lectures">
+                                                <?php echo count($secLessons); ?> lección(es)
+                                            </span>
                                         </div>
-                                </li>
-                            </ul>
+                                    </div>
+
+                                    <div id="collapseSec<?php echo $secIndex; ?>"
+                                        class="lecture-list collapse <?php echo $isOpen ? 'show' : ''; ?>">
+                                        <ul>
+                                            <?php foreach ($secLessons as $les): ?>
+                                                <?php
+                                                    $videoUrl = trim((string) ($les->video_url_lesson ?? ''));
+                                                    $canWatch = ($videoUrl !== '') && (!empty($isEnrolled) || !empty($les->is_free_lesson));
+                                                ?>
+                                                <li class="lecture has-preview clearfix">
+                                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                                        <span class="lecture-title">
+                                                            <i class="<?php echo $videoUrl !== '' ? 'fab fa-youtube' : 'fas fa-play-circle'; ?> mr-2" style="color: #6C0E10;"></i>
+                                                            <strong><?php echo TemplateController::h($les->title_lesson); ?></strong>
+                                                        </span>
+                                                        <div class="d-flex align-items-center mt-1 mt-sm-0">
+                                                            <?php if ($canWatch): ?>
+                                                                <button
+                                                                    type="button"
+                                                                    class="btn btn-sm py-0 px-2 mr-2 btn-watch-lesson"
+                                                                    data-video-url="<?php echo TemplateController::h($videoUrl); ?>"
+                                                                    data-lesson-title="<?php echo TemplateController::h($les->title_lesson); ?>"
+                                                                    style="font-size:12px;"
+                                                                >
+                                                                    <i class="fas fa-play mr-1"></i><?php echo !empty($isEnrolled) ? 'Ver clase' : 'Vista previa'; ?>
+                                                                </button>
+                                                            <?php elseif ($videoUrl !== ''): ?>
+                                                                <span class="badge badge-light border text-muted mr-2" style="font-size:11px;">
+                                                                    <i class="fas fa-lock mr-1"></i>Al matricularte
+                                                                </span>
+                                                            <?php endif; ?>
+                                                            <span class="lecture-time text-muted small">
+                                                                <?php echo TemplateController::h($les->duration_lesson); ?>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <?php if (!empty($les->content_lesson)): ?>
+                                                        <p class="small text-muted mb-0 mt-1 pl-4">
+                                                            <?php echo TemplateController::h($les->content_lesson); ?>
+                                                        </p>
+                                                    <?php endif; ?>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
-                    </div>
+                    <?php endif; ?>
                 </div>
 
-                <div class="col-lg-4 d-none d-lg-block">
-                    <div class="course-sidebar natural" style="top: auto;">
-                        <div class="preview-video-box">
-                            <a data-bs-toggle="modal" data-bs-target="#CoursePreviewModal">
-                                <img src="views/assets/img/course_thumbnail_default_12.jpg" alt="" class="img-fluid">
-                                <span class="preview-text">Preview this course</span>
-                                <span class="play-btn"></span>
-                            </a>
+                <!-- Requisitos -->
+                <?php if (!empty($requirements)): ?>
+                    <div class="requirements-box mb-4">
+                        <div class="requirements-title">Requisitos</div>
+                        <div class="requirements-content">
+                            <ul class="requirements__list">
+                                <?php foreach ($requirements as $req): ?>
+                                    <li><?php echo TemplateController::h($req); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
                         </div>
-                        <div class="course-sidebar-text-box">
-                            <div class="price">
-                                <span class="current-price"><span class="current-price">$9.99</span></span>
-                                <span class="original-price">$87.99</span>
-                                <input type="hidden" id="total_price_of_checking_out" value="$3">
+                    </div>
+                <?php endif; ?>
+
+                <!-- Adjuntos y Materiales Descargables -->
+                <?php if (!empty($attachments)): ?>
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="font-weight-bold mb-3" style="color: #111111;">
+                                <i class="fas fa-paperclip mr-2" style="color:#6C0E10;"></i>Materiales y Adjuntos del Curso
+                            </h5>
+                            <div class="list-group list-group-flush">
+                                <?php foreach ($attachments as $att): ?>
+                                    <div class="list-group-item px-0 d-flex justify-content-between align-items-center flex-wrap">
+                                        <div>
+                                            <strong class="text-dark"><?php echo TemplateController::h($att->title_attachment); ?></strong>
+                                            <div class="small text-muted">
+                                                <span class="badge badge-dark mr-1"><?php echo TemplateController::h($att->type_attachment); ?></span>
+                                                <?php echo TemplateController::h($att->file_size_attachment ?? ''); ?>
+                                            </div>
+                                        </div>
+                                        <a href="<?php echo TemplateController::h($att->file_url_attachment); ?>" target="_blank" class="btn btn-sm btn-outline-cip mt-2 mt-sm-0">
+                                            <i class="fas fa-download mr-1"></i>Descargar
+                                        </a>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
+                <!-- Reseñas de Estudiantes -->
+                <?php if (!empty($reviews)): ?>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="font-weight-bold mb-3" style="color: #111111;">
+                                <i class="fas fa-star mr-2" style="color:#6C0E10;"></i>Valoraciones de Estudiantes (<?php echo count($reviews); ?>)
+                            </h5>
+                            <?php foreach ($reviews as $rev): ?>
+                                <div class="border-bottom pb-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong><?php echo TemplateController::h(trim(($rev->name_user ?? '') . ' ' . ($rev->lastname_user ?? ''))); ?></strong>
+                                        <span style="color:#6C0E10;">
+                                            <?php echo TemplateController::renderStars((float) ($rev->rating_review ?? 5)); ?>
+                                        </span>
+                                    </div>
+                                    <p class="small text-muted mb-0"><?php echo TemplateController::h($rev->comment_review); ?></p>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
-                            <div class="buy-btns">
-                                <a href="javascript::" class="btn btn-buy-now" id="course_1"
-                                    onclick="handleBuyNow(this)">Buy now</a>
-                                <button class="btn btn-add-cart" type="button" id="1"
-                                    onclick="handleCartItems(this)">Add to cart</button>
+            </div>
+
+            <!-- Barra Lateral de Compra / Matrícula -->
+            <?php
+                $previewLesson = null;
+                foreach ($lessons as $lItem) {
+                    if (!empty($lItem->video_url_lesson)) {
+                        $previewLesson = $lItem;
+                        break;
+                    }
+                }
+            ?>
+            <div class="col-12 col-lg-4">
+                <div class="card shadow course-sidebar natural">
+                    <div class="preview-video-box position-relative">
+                        <img
+                            src="<?php echo TemplateController::h($course->image_course); ?>"
+                            alt="<?php echo TemplateController::h($course->title_course); ?>"
+                            class="img-fluid w-100"
+                            style="max-height: 220px; object-fit: cover;"
+                        >
+                        <?php if ($previewLesson): ?>
+                            <div class="p-2 bg-dark text-center">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-light font-weight-bold btn-watch-lesson"
+                                    data-video-url="<?php echo TemplateController::h($previewLesson->video_url_lesson); ?>"
+                                    data-lesson-title="<?php echo TemplateController::h($previewLesson->title_lesson); ?>"
+                                >
+                                    <i class="fab fa-youtube text-danger mr-1"></i> Ver clase de muestra (YouTube)
+                                </button>
                             </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="card-body course-sidebar-text-box">
+                        <div class="price mb-3">
+                            <span class="current-price font-weight-bold" style="font-size: 28px; color: #6C0E10;">
+                                <?php echo TemplateController::formatPrice($effPrice); ?>
+                            </span>
+                            <?php if ($origPrice > $effPrice && $effPrice > 0): ?>
+                                <span class="original-price text-muted ml-2" style="text-decoration: line-through;">
+                                    <?php echo TemplateController::formatPrice($origPrice); ?>
+                                </span>
+                            <?php endif; ?>
+                            <?php if (!empty($hasCipDiscount)): ?>
+                                <div class="mt-2">
+                                    <span class="badge badge-success px-2 py-1">
+                                        <i class="fas fa-award mr-1"></i>
+                                        Descuento Colegiado CIP Habilitado (-<?php echo (int) $colegiadoBenefit['discount_pct']; ?>%) aplicado
+                                    </span>
+                                </div>
+                            <?php elseif ($basePrice > 0): ?>
+                                <div class="mt-2 small text-muted">
+                                    <i class="fas fa-id-card mr-1" style="color:#6C0E10;"></i>
+                                    Colegiados CIP habilitados:
+                                    <strong style="color:#14532d;"><?php echo TemplateController::formatPrice(round($basePrice * 0.80, 2)); ?> (-20%)</strong>
+                                    <?php if ($currentUser): ?>
+                                        <a href="/profile" class="ml-1 font-weight-bold">Vincular CIP</a>
+                                    <?php else: ?>
+                                        <a href="/register?redirect=/course/<?php echo urlencode($course->url_course); ?>" class="ml-1 font-weight-bold">Registrarme con CIP</a>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
 
+                        <div class="buy-btns mb-3">
+                            <?php if (!empty($isEnrolled)): ?>
+                                <?php $enrProg = (int) ($userEnrollment->progress_enrollment ?? 0); ?>
+                                <div class="alert alert-success py-2 px-3 small mb-2">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    <strong>Ya estás matriculado</strong> (Progreso: <?php echo $enrProg; ?>%)
+                                </div>
+                                <a href="#temarioCurso" class="btn btn-block mb-2">
+                                    <i class="fas fa-book-open mr-1"></i> Ver temario completo
+                                </a>
+                                <a href="/my-courses" class="btn btn-outline-cip btn-block">
+                                    <i class="fas fa-graduation-cap mr-1"></i> Ir a Mis cursos
+                                </a>
+                            <?php else: ?>
+                                <button
+                                    type="button"
+                                    class="btn btn-block mb-2"
+                                    data-course-id="<?php echo (int) $course->id_course; ?>"
+                                    onclick="handleBuyNow(this)"
+                                >
+                                    <i class="fas fa-bolt mr-1"></i> Matricularme ahora
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-cip btn-block"
+                                    data-course-id="<?php echo (int) $course->id_course; ?>"
+                                    onclick="handleCartItems(this)"
+                                >
+                                    <i class="fas fa-shopping-cart mr-1"></i> Agregar al carrito
+                                </button>
+                            <?php endif; ?>
+                        </div>
 
-                            <div class="includes">
-                                <div class="title"><b>Includes:</b></div>
-                                <ul>
-                                    <li>
-                                        <i class="far fa-file-video"></i>00:00:00 Hours On demand videos
-                                    </li>
-                                    <li><i class="far fa-file"></i>1 Lessons</li>
-                                    <li><i class="far fa-compass"></i>Full lifetime access</li>
-                                    <li><i class="fas fa-mobile-alt"></i>Access on mobile and tv</li>
-                                </ul>
-                            </div>
+                        <div class="includes pt-2 border-top">
+                            <div class="title mb-2"><strong>Este curso incluye:</strong></div>
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2"><i class="far fa-clock mr-2" style="color:#6C0E10;"></i><?php echo TemplateController::h($course->duration_course); ?> horas de contenido</li>
+                                <li class="mb-2"><i class="far fa-play-circle mr-2" style="color:#6C0E10;"></i><?php echo count($lessons); ?> lecciones estructuradas</li>
+                                <li class="mb-2"><i class="fas fa-infinity mr-2" style="color:#6C0E10;"></i>Acceso ilimitado de por vida</li>
+                                <li class="mb-2"><i class="fas fa-certificate mr-2" style="color:#6C0E10;"></i>Constancia de culminación Academia CIP</li>
+                                <li><i class="fas fa-mobile-alt mr-2" style="color:#6C0E10;"></i>Acceso desde computadora y móvil</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+<!-- Modal Reproductor de Clases YouTube -->
+<div class="modal fade" id="lessonVideoModal" tabindex="-1" role="dialog" aria-labelledby="lessonVideoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-secondary py-2">
+                <h6 class="modal-title font-weight-bold" id="lessonVideoModalLabel">
+                    <i class="fab fa-youtube text-danger mr-2"></i><span id="lessonVideoModalTitle">Clase en video</span>
+                </h6>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe
+                        id="lessonVideoIframe"
+                        class="embed-responsive-item"
+                        src=""
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var buttons = document.querySelectorAll('.btn-watch-lesson');
+    var modalEl = document.getElementById('lessonVideoModal');
+    var iframeEl = document.getElementById('lessonVideoIframe');
+    var titleEl = document.getElementById('lessonVideoModalTitle');
+
+    if (!buttons.length || !modalEl || !iframeEl) return;
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var url = this.getAttribute('data-video-url') || '';
+            var title = this.getAttribute('data-lesson-title') || 'Clase en video';
+            if (!url) return;
+            var sep = url.indexOf('?') === -1 ? '?' : '&';
+            iframeEl.src = url + sep + 'autoplay=1&rel=0';
+            if (titleEl) titleEl.textContent = title;
+            if (window.jQuery) {
+                window.jQuery('#lessonVideoModal').modal('show');
+            }
+        });
+    });
+
+    if (window.jQuery) {
+        window.jQuery('#lessonVideoModal').on('hidden.bs.modal', function () {
+            iframeEl.src = '';
+        });
+    }
+})();
+</script>

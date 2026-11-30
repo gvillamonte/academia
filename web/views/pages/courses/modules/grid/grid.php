@@ -1,309 +1,90 @@
-  <!-- =====================================
-                Course Grid
-                ====================================== -->
+<!-- =====================================
+Cuadrícula de Cursos (Dinámica desde API)
+====================================== -->
 
-                <div class="col-lg-9">
-                    <div class="category-course-list">
-                        <div class="row">
-                            <div class="col-md-4 col-lg-4">
+<div class="col-lg-9">
+    <div class="category-course-list">
+        <?php if (empty($filteredCourses)): ?>
+            <div class="alert alert-warning shadow-sm">
+                <i class="fas fa-search mr-2"></i>
+                No se encontraron cursos con los filtros seleccionados.
+                <a href="/courses" class="font-weight-bold ml-2">Ver todos los cursos</a>
+            </div>
+        <?php else: ?>
+            <div class="row">
+                <?php foreach ($filteredCourses as $course): ?>
+                    <?php
+                        $basePrice = CoursesController::basePrice($course);
+                        $effPrice = CoursesController::effectivePrice($course, $colegiadoBenefit);
+                        $origPrice = max((float) ($course->price_course ?? 0), $basePrice);
+                        $hasCipDiscount = !empty($colegiadoBenefit['is_habilitado']) && $basePrice > 0 && $effPrice < $basePrice;
+                    ?>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="course-box-wrap h-100">
+                            <div class="course-box h-100">
+                                <a href="/course/<?php echo urlencode($course->url_course); ?>" class="d-block">
+                                    <div class="course-image">
+                                        <img
+                                            src="<?php echo TemplateController::h($course->image_course); ?>"
+                                            alt="<?php echo TemplateController::h($course->title_course); ?>"
+                                            class="img-fluid"
+                                        >
+                                    </div>
+                                </a>
 
-                                <!-- =====================================
-                                Curso 1
-                                ====================================== -->
-
-                                <div class="course-box-wrap">
-
-                                    <a href="page_course.html" class="has-popover">
-
-                                        <div class="course-box">
-
-                                            <div class="course-image">
-                                                <img src="/views/assets/img/course_thumbnail_default_30.jpg" alt class="img-fluid">
-                                            </div>
-
-                                            <div class="course-details">
-                                                <h5 class="title">
-                                                    How to shoot cinematic tech videos like Apple
-                                                </h5>
-                                                <p class="instructors">
-                                                    Tutoriales a tu Alcance
-                                                </p>
-
-                                                <div class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <span class="d-inline-block average-rating">0</span>
-                                                </div>
-
-                                                <p class="price text-end">$524</p>
-
-                                            </div>
-
-                                        </div>
-
-                                    </a>
-
-                                    <div class="webui-popover-content">
-                                        <div class="course-popover-content">
-                                            <div class="last-updated">Last updater Fri, 12-Jun-2020</div>
-
-                                            <div class="course-title">
-                                                <a href="page_course.html">
-                                                    How to shoot cinematic tech videos like Apple
-                                                </a>
-                                            </div>
-                                            <div class="course-meta">
-                                                <span class>
-                                                    <i class="fas fa-play-circle"></i>
-                                                    3 Lessons
-                                                </span>
-                                                <span class>
-                                                    <i class="far fa-clock"></i>
-                                                    00:28:13 Hours
-                                                </span>
-                                                <span class>
-                                                    <i class="fas fa-closed-captioning"></i>
-                                                    English
-                                                </span>
-                                            </div>
-                                            <div class="course-subtitle">
-                                                In this video tutorial learn how to shoot cinematic product videos shots
-                                                like you see in all the big budget commercials.
-                                            </div>
-                                            <div class="what-will-learn">
-                                                <ul>
-                                                    <li>
-                                                        You will become a professional TechTuber
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="popover-btns">
-                                                <button type="button" class="btn add-to-cart-btn">
-                                                    Add to cart
-                                                </button>
-                                                <button type="button" class="wishlist-btn " title="Add to wishlist">
-                                                    <i class="fas fa-heart"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-
+                                <div class="course-details">
+                                    <div>
+                                        <span class="course-category-pill">
+                                            <?php echo TemplateController::h($course->name_category ?? 'General'); ?>
+                                        </span>
                                     </div>
 
-                                </div>
-
-                            </div>
-                            <div class="col-md-4 col-lg-4">
-                               
-                                <!-- =====================================
-                                Curso 2
-                                ====================================== -->
-
-                                <div class="course-box-wrap">
-
-                                    <a href="page_course.html" class="has-popover">
-
-                                        <div class="course-box">
-
-                                            <div class="course-image">
-                                                <img src="/views/assets/img/course_thumbnail_default_26.jpg" alt
-                                                    class="img-fluid">
-                                            </div>
-
-                                            <div class="course-details">
-                                                <h5 class="title">
-                                                    How To Shoot B-Roll Footage with Peter McKinnon
-                                                </h5>
-                                                <p class="instructors">
-                                                    Tutoriales a tu Alcance
-                                                </p>
-
-                                                <div class="rating">
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <i class="fas fa-star filled"></i>
-                                                    <span class="d-inline-block average-rating">5</span>
-                                                </div>
-
-                                                <p class="price text-end">
-                                                    <small>$1896</small>
-                                                    $1800
-                                                </p>
-
-                                            </div>
-
-                                        </div>
-
+                                    <a href="/course/<?php echo urlencode($course->url_course); ?>">
+                                        <h5 class="title"><?php echo TemplateController::h($course->title_course); ?></h5>
                                     </a>
 
-                                    <div class="webui-popover-content">
-                                        <div class="course-popover-content">
-                                            <div class="last-updated">Last updater Sat, 06-Jul-2019</div>
+                                    <p class="instructors mb-1">
+                                        <?php echo TemplateController::h($course->instructor_course); ?>
+                                    </p>
 
-                                            <div class="course-title">
-                                                <a href="page_course.html">
-                                                    How To Shoot B-Roll Footage with Peter McKinnon
-                                                </a>
-                                            </div>
-                                            <div class="course-meta">
-                                                <span class>
-                                                    <i class="fas fa-play-circle"></i>
-                                                    7 Lessons
-                                                </span>
-                                                <span class>
-                                                    <i class="far fa-clock"></i>
-                                                    01:09:38 Hours
-                                                </span>
-                                                <span class>
-                                                    <i class="fas fa-closed-captioning"></i>
-                                                    English
-                                                </span>
-                                            </div>
-                                            <div class="course-subtitle">
-                                                Today I am starting part 1 of an ongoing series I am going to call
-                                                'Step Up Your Filmammaking'. Today's topic is the importance of
-                                                B-Roll.
-                                            </div>
-                                            <div class="what-will-learn">
-                                                <ul>
-                                                    <li>Master in B-Roll</li>
-                                                    <li>Become pro like Peter Mckinnon</li>
-                                                </ul>
-                                            </div>
-                                            <div class="popover-btns">
-                                                <button type="button" class="btn add-to-cart-btn">
-                                                    Add to cart
-                                                </button>
-                                                <button type="button" class="wishlist-btn " title="Add to wishlist">
-                                                    <i class="fas fa-heart"></i>
-                                                </button>
-                                            </div>
-                                        </div>
+                                    <p class="small text-muted mb-2">
+                                        <i class="fas fa-signal mr-1"></i><?php echo TemplateController::h($course->level_course); ?>
+                                        &middot;
+                                        <i class="far fa-clock ml-1 mr-1"></i><?php echo TemplateController::h($course->duration_course); ?>
+                                    </p>
 
+                                    <div class="rating mb-2">
+                                        <?php echo TemplateController::renderStars((float) ($course->rating_course ?? 5)); ?>
+                                        <span class="d-inline-block average-rating ml-1">
+                                            <?php echo number_format((float) ($course->rating_course ?? 5), 1); ?>
+                                        </span>
                                     </div>
-                                </div>
 
-                            </div>
-
-                            <div class="col-md-4 col-lg-4">
-
-                                <!-- =====================================
-                                Curso 3
-                                ====================================== -->
-
-                                <div class="course-box-wrap">
-                                    <a href="page_course.html" class="has-popover">
-
-                                        <div class="course-box">
-
-                                            <div class="course-image">
-                                                <img src="/views/assets/img/course_thumbnail_default_21.jpg" alt
-                                                    class="img-fluid">
-                                            </div>
-
-                                            <div class="course-details">
-                                                <h5 class="title">
-                                                    How to Use Lighting Design to Transform your Home
-                                                </h5>
-                                                <p class="instructors">
-                                                    Tutoriales a tu Alcance
-                                                </p>
-
-                                                <div class="rating">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <span class="d-inline-block average-rating">0</span>
-                                                </div>
-
-                                                <p class="price text-end">
-                                                    <small>$89.99</small>
-                                                    $56
-                                                </p>
-
-                                            </div>
-
-                                        </div>
-
-                                    </a>
-
-                                    <div class="webui-popover-content">
-                                        <div class="course-popover-content">
-                                            <div class="last-updated">Last updater Sat, 06-Jul-2019</div>
-
-                                            <div class="course-title">
-                                                <a href="page_course.html">
-                                                    How to Use Lighting Design to Transform your Home
-                                                </a>
-                                            </div>
-                                            <div class="course-meta">
-                                                <span class>
-                                                    <i class="fas fa-play-circle"></i>
-                                                    10 Lessons
-                                                </span>
-                                                <span class>
-                                                    <i class="far fa-clock"></i>
-                                                    01:03:48 Hours
-                                                </span>
-                                                <span class>
-                                                    <i class="fas fa-closed-captioning"></i>
-                                                    English
-                                                </span>
-                                            </div>
-                                            <div class="course-subtitle">
-                                                Learn How to Use Lighting in your Interior Design Like a Pro
-                                            </div>
-                                            <div class="what-will-learn">
-                                                <ul>
-                                                    <li>
-                                                        Use 3 layers of light to create a cohesive and dramatic
-                                                        lighting scheme in any room of their home.
-                                                    </li>
-                                                    <li>
-                                                        Calculate exactly how much artificial light each of
-                                                        their rooms need.
-                                                    </li>
-                                                    <li>
-                                                        Effectively utilize and control both natural and
-                                                        artificial light in their home.
-                                                    </li>
-                                                    <li>
-                                                        Select light fixtures appropriate to the type of room.
-                                                    </li>
-                                                    <li>
-                                                        Place lighting fixtures appropriately throughout their
-                                                        room.
-                                                    </li>
-                                                    <li>
-                                                        Hide unsightly electrical cords from table and floor
-                                                        lamps.
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="popover-btns">
-                                                <button type="button" class="btn add-to-cart-btn">
-                                                    Add to cart
-                                                </button>
-                                                <button type="button" class="wishlist-btn "
-                                                    title="Add to wishlist">
-                                                    <i class="fas fa-heart"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-
+                                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                                        <p class="price mb-0">
+                                            <?php if ($origPrice > $effPrice && $effPrice > 0): ?>
+                                                <small><?php echo TemplateController::formatPrice($origPrice); ?></small>
+                                            <?php endif; ?>
+                                            <?php echo TemplateController::formatPrice($effPrice); ?>
+                                            <?php if ($hasCipDiscount): ?>
+                                                <span class="badge badge-success ml-1" style="font-size:10px;">-<?php echo (int) $colegiadoBenefit['discount_pct']; ?>% CIP</span>
+                                            <?php endif; ?>
+                                        </p>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm py-1 px-2"
+                                            onclick="addToCart(<?php echo (int) $course->id_course; ?>, false)"
+                                            title="Agregar al carrito"
+                                        >
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    <nav>
-                    </nav>
-                </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
-        </div>
-    </section>
+        <?php endif; ?>
+    </div>
+</div>

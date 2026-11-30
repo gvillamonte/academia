@@ -30,6 +30,15 @@ class PostController{
 
 	static public function postRegister($table, $data, $suffix){
 
+		if(isset($data["email_".$suffix])){
+			$exists = GetModel::getDataFilter($table, "id_".$suffix, "email_".$suffix, $data["email_".$suffix], null, null, null, null);
+			if(!empty($exists)){
+				$return = new PostController();
+				$return -> fncResponse(null, "El correo electrónico ya se encuentra registrado", $suffix);
+				return;
+			}
+		}
+
 		if(isset($data["password_".$suffix]) && $data["password_".$suffix] != null){
 
 			$crypt = crypt($data["password_".$suffix], '$2a$07$azybxcags23425sdg23sdfhsd$');
@@ -61,7 +70,7 @@ class PostController{
 
 					$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-					$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");
+					$jwt = JWT::encode($token, Connection::jwtSecret());
 
 					/*=============================================
 					Actualizamos la base de datos con el Token del usuario
@@ -122,7 +131,7 @@ class PostController{
 
 					$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-					$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");
+					$jwt = JWT::encode($token, Connection::jwtSecret());
 
 					/*=============================================
 					Actualizamos la base de datos con el Token del usuario
@@ -152,7 +161,7 @@ class PostController{
 
 					$response = null;
 					$return = new PostController();
-					$return -> fncResponse($response, "Wrong password",$suffix);
+					$return -> fncResponse($response, "Contraseña incorrecta",$suffix);
 
 				}
 
@@ -164,7 +173,7 @@ class PostController{
 
 				$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-				$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");				
+				$jwt = JWT::encode($token, Connection::jwtSecret());				
 
 				$data = array(
 
@@ -191,7 +200,7 @@ class PostController{
 
 			$response = null;
 			$return = new PostController();
-			$return -> fncResponse($response, "Wrong email",$suffix);
+			$return -> fncResponse($response, "Correo electrónico no registrado",$suffix);
 
 		}
 
