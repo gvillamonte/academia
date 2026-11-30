@@ -24,3 +24,13 @@ config/secrets.php
 Thumbs.db
 .vscode/
 .idea/
+
+# Dependencias Node.js y artefactos de Cypress
+node_modules/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Material academico y reportes locales de examen
+/ppts/
+/INFORME_PRUEBAS_4_2.md

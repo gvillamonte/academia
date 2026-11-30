@@ -30,33 +30,33 @@
                             <li class="nav-item">
                                 <a
                                     class="nav-link"
-                                    href="about_us.html"
+                                    href="/about"
                                 >
-                                    About
+                                    Nosotros
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a
                                     class="nav-link"
-                                    href="privacy_policy.html"
+                                    href="/policy"
                                 >
-                                    Privacy policy
+                                    Política de Privacidad
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a
                                     class="nav-link"
-                                    href="terms_and_condition.html"
+                                    href="/terms"
                                 >
-                                    Terms and condition
+                                    Términos y Condiciones
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a
                                     class="nav-link"
-                                    href="login.html"
+                                    href="/login"
                                 >
-                                    Login
+                                    Iniciar Sesión
                                 </a>
                             </li>
                             

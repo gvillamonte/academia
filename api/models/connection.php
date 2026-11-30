@@ -49,24 +49,45 @@ class Connection{
 
 	static public function connect(){
 
+		static $resolvedPort = null;
+		$info = Connection::infoDatabase();
+
+		if ($resolvedPort === null) {
+			$envPort = getenv("DB_PORT");
+			if ($envPort) {
+				$resolvedPort = (int) $envPort;
+			} else {
+				foreach ([3306, 3307] as $candidatePort) {
+					$fp = @fsockopen("127.0.0.1", $candidatePort, $errno, $errstr, 0.05);
+					if ($fp) {
+						fclose($fp);
+						$resolvedPort = $candidatePort;
+						break;
+					}
+				}
+				if ($resolvedPort === null) {
+					$resolvedPort = 3306;
+				}
+			}
+		}
 
 		try{
 
 			$link = new PDO(
-				"mysql:host=localhost;dbname=".Connection::infoDatabase()["database"],
-				Connection::infoDatabase()["user"], 
-				Connection::infoDatabase()["pass"]
+				"mysql:host=127.0.0.1;port=".$resolvedPort.";dbname=".$info["database"],
+				$info["user"], 
+				$info["pass"]
 			);
 
 			$link->exec("set names utf8mb4");
+
+			return $link;
 
 		}catch(PDOException $e){
 
 			die("Error: ".$e->getMessage());
 
 		}
-
-		return $link;
 
 	}
 

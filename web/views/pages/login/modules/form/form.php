@@ -23,7 +23,7 @@ $showLogin = $activeForm !== 'forgot_password';
 
                                 <?php if (!empty($loginResult) && $showLogin): ?>
                                     <div class="px-4 pt-3">
-                                        <div class="alert <?php echo $loginResult['status'] === 'success' ? 'alert-success' : 'alert-danger'; ?>" role="alert">
+                                        <div class="alert <?php echo $loginResult['status'] === 'success' ? 'alert-success' : 'alert-danger'; ?>" role="alert" data-cy="login-alert">
                                             <strong><?php echo htmlspecialchars($loginResult['message'], ENT_QUOTES, 'UTF-8'); ?></strong>
                                             <?php if (!empty($loginResult['errors'])): ?>
                                                 <ul class="mb-0 mt-2">
@@ -36,7 +36,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                     </div>
                                 <?php endif; ?>
 
-                                <form action="/login" method="post" id="loginForm" novalidate>
+                                <form action="/login" method="post" id="loginForm" data-cy="login-form" novalidate>
                                     <input type="hidden" name="action_type" value="login">
                                     <input type="hidden" name="csrf_token" value="<?php echo $csrfValue; ?>">
 
@@ -51,6 +51,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                                     class="form-control"
                                                     name="email"
                                                     id="login-email"
+                                                    data-cy="login-email"
                                                     placeholder="ejemplo@correo.com"
                                                     value="<?php echo $showLogin ? $submittedEmail : ''; ?>"
                                                     autocomplete="email"
@@ -67,6 +68,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                                         class="form-control"
                                                         name="password"
                                                         id="login-password"
+                                                        data-cy="login-password"
                                                         placeholder="Ingresa tu contraseña"
                                                         autocomplete="current-password"
                                                         minlength="6"
@@ -77,6 +79,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                                             type="button"
                                                             class="btn btn-outline-secondary"
                                                             id="toggle-login-password"
+                                                            data-cy="toggle-password"
                                                             aria-label="Mostrar u ocultar contraseña"
                                                             onclick="togglePasswordVisibility('login-password', this)"
                                                         >
@@ -88,16 +91,16 @@ $showLogin = $activeForm !== 'forgot_password';
                                         </div>
                                     </div>
                                     <div class="content-update-box">
-                                        <button type="submit" class="btn">Iniciar Sesión</button>
+                                        <button type="submit" class="btn" data-cy="login-submit">Iniciar Sesión</button>
                                     </div>
                                     <div class="forgot-pass text-center">
                                         <span>¿Olvidaste tus datos?</span>
-                                        <a href="#forgot-password" onclick="event.preventDefault(); toggleForm('forgot_password');">
+                                        <a href="#forgot-password" data-cy="link-forgot" onclick="event.preventDefault(); toggleForm('forgot_password');">
                                             Recuperar contraseña
                                         </a>
                                     </div>
                                     <div class="account-have text-center">
-                                        ¿Aún no tienes una cuenta? <a href="/register">Regístrate aquí</a>
+                                        ¿Aún no tienes una cuenta? <a href="/register" data-cy="link-register">Regístrate aquí</a>
                                     </div>
                                 </form>
                             </div>
@@ -111,7 +114,7 @@ $showLogin = $activeForm !== 'forgot_password';
 
                                 <?php if (!empty($loginResult) && !$showLogin): ?>
                                     <div class="px-4 pt-3">
-                                        <div class="alert <?php echo $loginResult['status'] === 'success' ? 'alert-success' : 'alert-danger'; ?>" role="alert">
+                                        <div class="alert <?php echo $loginResult['status'] === 'success' ? 'alert-success' : 'alert-danger'; ?>" role="alert" data-cy="forgot-alert">
                                             <strong><?php echo htmlspecialchars($loginResult['message'], ENT_QUOTES, 'UTF-8'); ?></strong>
                                             <?php if (!empty($loginResult['errors'])): ?>
                                                 <ul class="mb-0 mt-2">
@@ -124,7 +127,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                     </div>
                                 <?php endif; ?>
 
-                                <form action="/login" method="post" id="forgotPasswordForm" novalidate>
+                                <form action="/login" method="post" id="forgotPasswordForm" data-cy="forgot-form" novalidate>
                                     <input type="hidden" name="action_type" value="forgot_password">
                                     <input type="hidden" name="csrf_token" value="<?php echo $csrfValue; ?>">
 
@@ -139,6 +142,7 @@ $showLogin = $activeForm !== 'forgot_password';
                                                     class="form-control"
                                                     name="email"
                                                     id="forgot-email"
+                                                    data-cy="forgot-email"
                                                     placeholder="ejemplo@correo.com"
                                                     value="<?php echo !$showLogin ? $submittedEmail : ''; ?>"
                                                     autocomplete="email"
@@ -151,11 +155,11 @@ $showLogin = $activeForm !== 'forgot_password';
                                         </div>
                                     </div>
                                     <div class="content-update-box">
-                                        <button type="submit" class="btn">Restablecer Contraseña</button>
+                                        <button type="submit" class="btn" data-cy="forgot-submit">Restablecer Contraseña</button>
                                     </div>
                                     <div class="forgot-pass text-center">
                                         ¿Recordaste tu contraseña?
-                                        <a href="#login" onclick="event.preventDefault(); toggleForm('login');">
+                                        <a href="#login" data-cy="link-back-login" onclick="event.preventDefault(); toggleForm('login');">
                                             Volver a Iniciar Sesión
                                         </a>
                                     </div>

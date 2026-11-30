@@ -553,6 +553,7 @@
                                 <a
                                     href="/login"
                                     class="btn btn-sign-in"
+                                    data-cy="nav-login"
                                 >
                                     Iniciar sesión
                                 </a>
@@ -560,6 +561,7 @@
                                 <a
                                     href="/register"
                                     class="btn btn-sign-up"
+                                    data-cy="nav-register"
                                 >
                                     Registrarse
                                 </a>
