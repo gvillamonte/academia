@@ -31,6 +31,10 @@ cypress/videos/
 cypress/screenshots/
 cypress/downloads/
 
+# Dependencias PHPUnit raiz (no afecta api/vendor/)
+/vendor/
+.phpunit.result.cache
+
 # Material academico y reportes locales de examen
 /ppts/
 /INFORME_PRUEBAS_4_2.md

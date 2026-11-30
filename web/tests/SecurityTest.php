@@ -1,13 +1,15 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+
 require_once __DIR__ . '/TestSupport.php';
 
 /**
  * 4.2.7 Pruebas de Seguridad y Vulnerabilidades (CSRF, XSS, Autorización API, Directory Listing)
  */
-class SecurityTest
+class SecurityTest extends TestCase
 {
-    public function testLoginRejectsCsrfTokenTampering(): string
+    public function testLoginRejectsCsrfTokenTampering(): void
     {
         $cookieFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'academy_sec_csrf_' . uniqid() . '.txt';
 
@@ -26,18 +28,13 @@ class SecurityTest
                 $cookieFile
             );
 
-            TestSupport::assertTrue(
-                str_contains($post['body'], 'La sesión del formulario expiró'),
-                'El login debe bloquear solicitudes con token CSRF alterado'
-            );
-
-            return 'CSRF bloqueado';
+            $this->assertStringContainsString('La sesión del formulario expiró', $post['body']);
         } finally {
             @unlink($cookieFile);
         }
     }
 
-    public function testLoginEscapesXssInjectionInEmailField(): string
+    public function testLoginEscapesXssInjectionInEmailField(): void
     {
         $cookieFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'academy_sec_xss_' . uniqid() . '.txt';
         $payload = '"><script>alert("xss")</script>';
@@ -59,44 +56,26 @@ class SecurityTest
                 $cookieFile
             );
 
-            TestSupport::assertTrue(
-                !str_contains($post['body'], '<script>alert("xss")</script>'),
-                'Vulnerabilidad XSS: el payload se reflejó sin escapar'
-            );
-            TestSupport::assertTrue(
-                str_contains($post['body'], '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'),
-                'El payload debe reflejarse escapado con htmlspecialchars'
-            );
-
-            return 'XSS mitigado con htmlspecialchars';
+            $this->assertStringNotContainsString('<script>alert("xss")</script>', $post['body']);
+            $this->assertStringContainsString('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;', $post['body']);
         } finally {
             @unlink($cookieFile);
         }
     }
 
-    public function testApiBlocksRequestsWithoutValidApiKey(): string
+    public function testApiBlocksRequestsWithoutValidApiKey(): void
     {
         $noHeader = TestSupport::httpRequest('GET', TestSupport::API_URL . '/categories');
         $wrongHeader = TestSupport::httpRequest('GET', TestSupport::API_URL . '/categories', ['Authorization: clave-invalida']);
 
-        TestSupport::assertSame(400, $noHeader['http_code'], 'API sin Authorization debe responder 400');
-        TestSupport::assertSame(400, $wrongHeader['http_code'], 'API con Authorization inválida debe responder 400');
-        TestSupport::assertTrue(
-            str_contains($wrongHeader['body'], 'You are not authorized'),
-            'API debe rechazar explícitamente credenciales inválidas'
-        );
-
-        return 'Sin API Key / API Key inválida -> HTTP 400';
+        $this->assertSame(400, $noHeader['http_code']);
+        $this->assertSame(400, $wrongHeader['http_code']);
+        $this->assertStringContainsString('You are not authorized', $wrongHeader['body']);
     }
 
-    public function testDirectoryListingIsDisabledOnPublicFolders(): string
+    public function testDirectoryListingIsDisabledOnPublicFolders(): void
     {
         $res = TestSupport::httpRequest('GET', TestSupport::WEB_URL . '/views/');
-        TestSupport::assertTrue(
-            !str_contains($res['body'], 'Index of /'),
-            'Vulnerabilidad: listado de directorios Apache habilitado en /views/'
-        );
-
-        return 'Options -Indexes activo (HTTP ' . $res['http_code'] . ')';
+        $this->assertStringNotContainsString('Index of /', $res['body']);
     }
 }

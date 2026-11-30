@@ -1,0 +1,8 @@
+{
+    "name": "cip-cusco/academia-qa",
+    "description": "Suite de pruebas automatizadas con PHPUnit para la Plataforma Academia CIP",
+    "type": "project",
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    }
+}

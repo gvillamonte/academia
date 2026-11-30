@@ -1,27 +1,27 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+
 require_once __DIR__ . '/TestSupport.php';
 
 /**
  * 4.2.5 Pruebas de Aceptación (UAT — Criterios de aceptación del usuario final)
  */
-class AcceptanceTest
+class AcceptanceTest extends TestCase
 {
-    public function testUat01UserNavigatesFromHomeToLoginWithClearSpanishTitles(): string
+    public function testUat01UserNavigatesFromHomeToLoginWithClearSpanishTitles(): void
     {
         $home = TestSupport::httpRequest('GET', TestSupport::WEB_URL . '/');
-        TestSupport::assertSame(200, $home['http_code'], 'Portada debe estar disponible');
-        TestSupport::assertTrue(str_contains($home['body'], 'href="/login"'), 'Portada debe mostrar botón hacia /login');
-        TestSupport::assertTrue(str_contains($home['body'], 'href="/register"'), 'Portada debe mostrar botón hacia /register');
+        $this->assertSame(200, $home['http_code']);
+        $this->assertStringContainsString('href="/login"', $home['body']);
+        $this->assertStringContainsString('href="/register"', $home['body']);
 
         $login = TestSupport::httpRequest('GET', TestSupport::WEB_URL . '/login');
-        TestSupport::assertTrue(str_contains($login['body'], '<title>Iniciar Sesión | Academia Online</title>'), 'Título de pestaña en español requerido');
-        TestSupport::assertTrue(str_contains($login['body'], 'Iniciar Sesión — Usuarios Registrados'), 'Encabezado principal en español requerido');
-
-        return 'UAT-01 Aceptado';
+        $this->assertStringContainsString('<title>Iniciar Sesión | Academia Online</title>', $login['body']);
+        $this->assertStringContainsString('Iniciar Sesión — Usuarios Registrados', $login['body']);
     }
 
-    public function testUat02UserReceivesClearValidationFeedbackPreservingEmail(): string
+    public function testUat02UserReceivesClearValidationFeedbackPreservingEmail(): void
     {
         $cookieFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'academy_uat02_' . uniqid() . '.txt';
 
@@ -42,22 +42,14 @@ class AcceptanceTest
                 $cookieFile
             );
 
-            TestSupport::assertTrue(
-                str_contains($post['body'], 'La contraseña debe tener al menos 6 caracteres.'),
-                'Debe mostrar feedback claro de contraseña corta'
-            );
-            TestSupport::assertTrue(
-                str_contains($post['body'], 'value="alumno.prueba@academy.com"'),
-                'Debe conservar el correo ingresado por el usuario'
-            );
-
-            return 'UAT-02 Aceptado';
+            $this->assertStringContainsString('La contraseña debe tener al menos 6 caracteres.', $post['body']);
+            $this->assertStringContainsString('value="alumno.prueba@academy.com"', $post['body']);
         } finally {
             @unlink($cookieFile);
         }
     }
 
-    public function testUat03RegisteredStudentLogsInSuccessfully(): string
+    public function testUat03RegisteredStudentLogsInSuccessfully(): void
     {
         $cookieFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'academy_uat03_' . uniqid() . '.txt';
 
@@ -78,12 +70,8 @@ class AcceptanceTest
                 $cookieFile
             );
 
-            TestSupport::assertTrue(
-                str_contains($post['body'], 'alert-success') && str_contains($post['body'], 'Inicio de sesión exitoso'),
-                'El usuario registrado debe ver confirmación visual de inicio de sesión exitoso'
-            );
-
-            return 'UAT-03 Aceptado';
+            $this->assertStringContainsString('alert-success', $post['body']);
+            $this->assertStringContainsString('Inicio de sesión exitoso', $post['body']);
         } finally {
             @unlink($cookieFile);
         }

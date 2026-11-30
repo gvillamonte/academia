@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         colors="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         failOnRisky="false">
+    <testsuites>
+        <testsuite name="4.2.1 Pruebas Unitarias">
+            <file>web/tests/LoginControllerTest.php</file>
+            <file>web/tests/ApiUnitTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.2 Pruebas de Integracion">
+            <file>web/tests/IntegrationTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.3 Pruebas Funcionales o de Sistema">
+            <file>web/tests/FunctionalSystemTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.4 Pruebas de Regresion">
+            <file>web/tests/RegressionTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.5 Pruebas de Aceptacion">
+            <file>web/tests/AcceptanceTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.6 Pruebas No Funcionales">
+            <file>web/tests/NonFunctionalTest.php</file>
+        </testsuite>
+        <testsuite name="4.2.7 Pruebas de Seguridad y Vulnerabilidades">
+            <file>web/tests/SecurityTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

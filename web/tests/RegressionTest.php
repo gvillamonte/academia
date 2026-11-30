@@ -1,14 +1,16 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+
 require_once __DIR__ . '/TestSupport.php';
 require_once __DIR__ . '/../controllers/template.controller.php';
 
 /**
  * 4.2.4 Pruebas de Regresión (Sintaxis global, rutas y enlaces críticos)
  */
-class RegressionTest
+class RegressionTest extends TestCase
 {
-    public function testAllProjectPhpFilesPassSyntaxLint(): string
+    public function testAllProjectPhpFilesPassSyntaxLint(): void
     {
         $root = realpath(__DIR__ . '/../..');
         $dirs = ['web', 'api', 'cms'];
@@ -28,28 +30,24 @@ class RegressionTest
                 $output = [];
                 $code = 0;
                 exec('php -l ' . escapeshellarg($file->getPathname()) . ' 2>&1', $output, $code);
-                TestSupport::assertSame(0, $code, 'Error de sintaxis PHP en ' . $file->getPathname() . ': ' . implode(' ', $output));
+                $this->assertSame(0, $code, 'Error de sintaxis PHP en ' . $file->getPathname() . ': ' . implode(' ', $output));
                 $checked++;
             }
         }
 
-        TestSupport::assertTrue($checked >= 35, 'Deben verificarse al menos 35 archivos PHP');
-
-        return "{$checked} archivos PHP sin errores";
+        $this->assertGreaterThanOrEqual(35, $checked, 'Deben verificarse al menos 35 archivos PHP');
     }
 
-    public function testLoginPageMaintainsCleanLinksAndToggleCompat(): string
+    public function testLoginPageMaintainsCleanLinksAndToggleCompat(): void
     {
         $res = TestSupport::httpRequest('GET', TestSupport::WEB_URL . '/login');
-        TestSupport::assertSame(200, $res['http_code'], 'GET /login debe devolver 200');
-        TestSupport::assertTrue(!str_contains($res['body'], 'href="login.html"'), 'Regresión: reapareció href="login.html"');
-        TestSupport::assertTrue(!str_contains($res['body'], 'href="register.html"'), 'Regresión: reapareció href="register.html"');
-        TestSupport::assertTrue(str_contains($res['body'], 'var toggoleForm = toggleForm;'), 'Debe conservar alias de compatibilidad toggoleForm');
-
-        return 'Sin regresiones de enlaces ni JS';
+        $this->assertSame(200, $res['http_code']);
+        $this->assertStringNotContainsString('href="login.html"', $res['body']);
+        $this->assertStringNotContainsString('href="register.html"', $res['body']);
+        $this->assertStringContainsString('var toggoleForm = toggleForm;', $res['body']);
     }
 
-    public function testDynamicPageTitlesAcrossAllRegisteredRoutes(): string
+    public function testDynamicPageTitlesAcrossAllRegisteredRoutes(): void
     {
         $expected = [
             '' => 'Inicio | Academia Online',
@@ -64,9 +62,7 @@ class RegressionTest
         ];
 
         foreach ($expected as $route => $title) {
-            TestSupport::assertSame($title, TemplateController::pageTitle($route), "Título incorrecto en ruta '{$route}'");
+            $this->assertSame($title, TemplateController::pageTitle($route), "Título incorrecto en ruta '{$route}'");
         }
-
-        return count($expected) . ' títulos verificados';
     }
 }

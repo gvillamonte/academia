@@ -4,7 +4,7 @@
   "private": true,
   "description": "Suite de pruebas automatizadas E2E (Cypress) y carga (k6) para Plataforma Academy CIP",
   "scripts": {
-    "test:php": "php web/tests/run_all.php",
+    "test:php": "vendor\\bin\\phpunit --testdox",
     "test:k6:web": "k6 run web/tests/k6/web_login_load.js",
     "test:k6:api": "k6 run web/tests/k6/api_categories_load.js",
     "cy:open": "cypress open",

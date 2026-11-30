@@ -1,31 +1,15 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+
 require_once __DIR__ . '/../controllers/template.controller.php';
 require_once __DIR__ . '/../controllers/login.controller.php';
 
-class LoginControllerTest
+/**
+ * 4.2.1 Pruebas Unitarias — Web (LoginController y TemplateController)
+ */
+class LoginControllerTest extends TestCase
 {
-    private int $passed = 0;
-    private int $failed = 0;
-    /** @var string[] */
-    private array $failures = [];
-
-    private function assertTrue(bool $condition, string $message): void
-    {
-        if (!$condition) {
-            throw new RuntimeException($message);
-        }
-    }
-
-    private function assertSame($expected, $actual, string $message): void
-    {
-        if ($expected !== $actual) {
-            throw new RuntimeException(
-                $message . ' | Esperado: ' . var_export($expected, true) . ', Obtenido: ' . var_export($actual, true)
-            );
-        }
-    }
-
     public function testPageTitleReturnsExpectedTitles(): void
     {
         $this->assertSame(
@@ -48,14 +32,14 @@ class LoginControllerTest
     public function testValidateCredentialsRejectsEmptyFields(): void
     {
         $result = LoginController::validateCredentials('', '');
-        $this->assertTrue(!$result['valid'], 'Campos vacíos deben ser inválidos');
-        $this->assertSame(2, count($result['errors']), 'Debe reportar 2 errores');
+        $this->assertFalse($result['valid'], 'Campos vacíos deben ser inválidos');
+        $this->assertCount(2, $result['errors'], 'Debe reportar 2 errores');
     }
 
     public function testValidateCredentialsRejectsInvalidEmail(): void
     {
         $result = LoginController::validateCredentials('correo-invalido', 'secreto123');
-        $this->assertTrue(!$result['valid'], 'Correo inválido debe fallar');
+        $this->assertFalse($result['valid'], 'Correo inválido debe fallar');
         $this->assertSame(
             'Ingresa un correo electrónico válido.',
             $result['errors'][0],
@@ -66,7 +50,7 @@ class LoginControllerTest
     public function testValidateCredentialsRejectsShortPassword(): void
     {
         $result = LoginController::validateCredentials('usuario@academy.com', '12345');
-        $this->assertTrue(!$result['valid'], 'Contraseña menor a 6 caracteres debe fallar');
+        $this->assertFalse($result['valid'], 'Contraseña menor a 6 caracteres debe fallar');
         $this->assertSame(
             'La contraseña debe tener al menos 6 caracteres.',
             $result['errors'][0],
@@ -85,7 +69,7 @@ class LoginControllerTest
     public function testValidateForgotPassword(): void
     {
         $invalid = LoginController::validateForgotPassword('no-es-correo');
-        $this->assertTrue(!$invalid['valid'], 'Correo inválido en recuperación debe fallar');
+        $this->assertFalse($invalid['valid'], 'Correo inválido en recuperación debe fallar');
 
         $valid = LoginController::validateForgotPassword('  USER@Academy.com ');
         $this->assertTrue($valid['valid'], 'Correo válido en recuperación debe pasar');
@@ -97,10 +81,10 @@ class LoginControllerTest
         $session = [];
         $token = LoginController::getCsrfToken($session);
 
-        $this->assertTrue(strlen($token) === 64, 'El token CSRF debe tener 64 caracteres hexadecimales');
+        $this->assertSame(64, strlen($token), 'El token CSRF debe tener 64 caracteres hexadecimales');
         $this->assertTrue(LoginController::verifyCsrfToken($token, $session), 'El token válido debe verificarse');
-        $this->assertTrue(!LoginController::verifyCsrfToken('token-falso', $session), 'Un token falso debe rechazarse');
-        $this->assertTrue(!LoginController::verifyCsrfToken(null, $session), 'Un token nulo debe rechazarse');
+        $this->assertFalse(LoginController::verifyCsrfToken('token-falso', $session), 'Un token falso debe rechazarse');
+        $this->assertFalse(LoginController::verifyCsrfToken(null, $session), 'Un token nulo debe rechazarse');
     }
 
     public function testAuthenticateSucceedsWithMockApi(): void
@@ -146,10 +130,7 @@ class LoginControllerTest
 
         $result = LoginController::authenticate('efrain@academy.com', 'claveErronea', $mockClient);
         $this->assertSame('error', $result['status'], 'Contraseña incorrecta debe devolver error');
-        $this->assertTrue(
-            str_contains($result['message'], 'Contraseña incorrecta'),
-            'Debe informar contraseña incorrecta'
-        );
+        $this->assertStringContainsString('Contraseña incorrecta', $result['message']);
     }
 
     public function testAuthenticateHandlesWrongEmail(): void
@@ -162,10 +143,7 @@ class LoginControllerTest
 
         $result = LoginController::authenticate('nadie@academy.com', 'password123', $mockClient);
         $this->assertSame('error', $result['status'], 'Email no registrado debe devolver error');
-        $this->assertTrue(
-            str_contains($result['message'], 'No existe una cuenta registrada'),
-            'Debe informar email no registrado'
-        );
+        $this->assertStringContainsString('No existe una cuenta registrada', $result['message']);
     }
 
     public function testAuthenticateHandlesUnreachableApi(): void
@@ -178,10 +156,7 @@ class LoginControllerTest
 
         $result = LoginController::authenticate('efrain@academy.com', 'password123', $mockClient);
         $this->assertSame('error', $result['status'], 'Fallo de red debe devolver error');
-        $this->assertTrue(
-            str_contains($result['message'], 'api.academy.com'),
-            'Debe indicar problema de conexión con api.academy.com'
-        );
+        $this->assertStringContainsString('api.academy.com', $result['message']);
     }
 
     public function testHandleRequestProcessesForgotPasswordAndChecksCsrf(): void
@@ -216,37 +191,11 @@ class LoginControllerTest
         include __DIR__ . '/../views/pages/login/modules/form/form.php';
         $html = (string) ob_get_clean();
 
-        $this->assertTrue(str_contains($html, 'Iniciar Sesión — Usuarios Registrados'), 'Falta título H1 del login');
-        $this->assertTrue(str_contains($html, 'id="login-email"'), 'Falta input login-email');
-        $this->assertTrue(str_contains($html, 'id="login-password"'), 'Falta input login-password');
-        $this->assertTrue(str_contains($html, 'function toggleForm('), 'Falta función JS toggleForm');
-        $this->assertTrue(str_contains($html, 'href="/register"'), 'Falta enlace limpio a /register');
-        $this->assertTrue(!str_contains($html, 'href="index.html"'), 'No debe quedar enlace estático index.html');
-    }
-
-    public function runAll(): int
-    {
-        $methods = array_filter(
-            get_class_methods($this),
-            fn (string $method): bool => str_starts_with($method, 'test')
-        );
-
-        echo "=== Ejecutando pruebas unitarias del módulo Login ===\n\n";
-
-        foreach ($methods as $method) {
-            try {
-                $this->{$method}();
-                $this->passed++;
-                echo "[PASS] {$method}\n";
-            } catch (Throwable $e) {
-                $this->failed++;
-                $this->failures[] = "{$method}: {$e->getMessage()}";
-                echo "[FAIL] {$method} -> {$e->getMessage()}\n";
-            }
-        }
-
-        echo "\nResumen: {$this->passed} aprobadas, {$this->failed} fallidas.\n";
-
-        return $this->failed === 0 ? 0 : 1;
+        $this->assertStringContainsString('Iniciar Sesión — Usuarios Registrados', $html);
+        $this->assertStringContainsString('id="login-email"', $html);
+        $this->assertStringContainsString('id="login-password"', $html);
+        $this->assertStringContainsString('function toggleForm(', $html);
+        $this->assertStringContainsString('href="/register"', $html);
+        $this->assertStringNotContainsString('href="index.html"', $html);
     }
 }
